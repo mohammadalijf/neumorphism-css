@@ -1,0 +1,94 @@
+// ==========================================================================
+// Tooltip — a label that rises from its trigger on hover or focus
+//
+// The text comes from data-tooltip. Placement: top (default), bottom, left,
+// right. Screen readers may skip generated text, so repeat it on the trigger
+// with aria-description (or aria-label for an icon button).
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-tooltip {
+  --_x: -50%;
+  --_y: 0px;
+  --_from-x: 0px;
+  --_from-y: 6px;
+
+  position: relative;
+  display: inline-block;
+
+  &::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 50%;
+    z-index: 10;
+    width: max-content;
+    max-width: min(16rem, 80vw);
+    padding: 0.5rem 0.875rem;
+    border-radius: calc(var(--neo-radius) * 0.75);
+    background: var(--neo-text);
+    color: var(--neo-bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 6px 16px -4px var(--neo-shadow-dark);
+    transform: translate(
+      calc(var(--_x) + var(--_from-x)),
+      calc(var(--_y) + var(--_from-y))
+    );
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--neo-duration) var(--neo-easing),
+      transform var(--neo-duration) var(--neo-easing),
+      visibility var(--neo-duration);
+  }
+
+  &:hover::before,
+  &:focus-visible::before,
+  &:has(:focus-visible)::before {
+    transform: translate(var(--_x), var(--_y));
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &--bottom {
+    --_from-y: -6px;
+
+    &::before {
+      top: calc(100% + 0.75rem);
+      bottom: auto;
+    }
+  }
+
+  &--left,
+  &--right {
+    --_x: 0px;
+    --_y: -50%;
+    --_from-y: 0px;
+
+    &::before {
+      top: 50%;
+      bottom: auto;
+    }
+  }
+
+  &--left {
+    --_from-x: 6px;
+
+    &::before {
+      right: calc(100% + 0.75rem);
+      left: auto;
+    }
+  }
+
+  &--right {
+    --_from-x: -6px;
+
+    &::before {
+      left: calc(100% + 0.75rem);
+    }
+  }
+}

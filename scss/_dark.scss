@@ -1,0 +1,31 @@
+// ==========================================================================
+// Dark preset — [data-theme='dark'] on <html> or on any subtree
+//
+// Dark clay needs the opposite balance: a faint highlight and a heavy shade.
+// ==========================================================================
+
+@use 'tokens' as *;
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --neo-bg: #232731;
+  --neo-text: #e6e9f0;
+  --neo-primary: #5b63e9;
+  --neo-success: #1c8447;
+  --neo-warning: #f2a93b;
+  --neo-danger: #cc343c;
+
+  --neo-shadow-light: color-mix(in oklab, #fff 9%, var(--neo-bg));
+  --neo-shadow-dark: color-mix(in oklab, #000 46%, var(--neo-bg));
+  --neo-edge: rgb(255 255 255 / 0.07);
+  --neo-sheen: linear-gradient(145deg, rgb(255 255 255 / 0.05), rgb(0 0 0 / 0.08));
+
+  // Shaded rather than lightened, so white text keeps 4.5:1 across the fill.
+  --neo-gloss: linear-gradient(145deg, rgb(255 255 255 / 0.03), rgb(0 0 0 / 0.16));
+
+  @include derived;
+
+  // Unlit knobs would vanish into a dark groove.
+  --neo-knob: color-mix(in oklab, #fff 24%, var(--neo-bg));
+}

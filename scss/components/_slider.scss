@@ -1,0 +1,92 @@
+// ==========================================================================
+// Slider — a native range input as a groove with a raised knob
+//
+// Set the optional --neo-value (0-100, no unit) to fill the groove up to the
+// knob. Firefox fills it natively without that.
+//
+// WebKit and Gecko pseudo-elements must stay in separate rules: an unknown
+// pseudo-element invalidates the whole selector list.
+// ==========================================================================
+
+@use '../mixins' as *;
+
+$thumb: 1.625rem;
+$track: 0.625rem;
+
+@mixin track {
+  height: $track;
+  border-radius: 999px;
+  background: linear-gradient(var(--neo-primary), var(--neo-primary)) no-repeat
+    0 0 / calc((#{$thumb} / 2 + (100% - #{$thumb}) * var(--neo-value) / 100)) 100%
+    var(--neo-surface);
+
+  @include neo-groove;
+}
+
+@mixin thumb {
+  box-sizing: border-box;
+  width: $thumb;
+  height: $thumb;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--neo-primary) 0 0.2rem, transparent 0.24rem),
+    var(--neo-sheen) border-box var(--neo-knob);
+
+  @include neo-raised(0.5);
+  @include neo-transition;
+}
+
+.neo-slider {
+  --neo-value: 0;
+
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &::-webkit-slider-runnable-track {
+    @include track;
+  }
+
+  &::-webkit-slider-thumb {
+    margin-top: calc((#{$track} - #{$thumb}) / 2);
+    appearance: none;
+    @include thumb;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    @include neo-focus-ring;
+  }
+
+  &::-moz-range-track {
+    @include track;
+  }
+
+  &::-moz-range-progress {
+    height: $track;
+    border-radius: 999px;
+    background: var(--neo-primary);
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    @include neo-focus-ring;
+  }
+}

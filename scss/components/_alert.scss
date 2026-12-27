@@ -1,0 +1,109 @@
+// ==========================================================================
+// Alert — a raised message with its icon set in a small well
+//
+// Structure: __icon, then __content holding __title and __message.
+// The tone colors the icon and title; the message keeps the readable tone.
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-alert {
+  --_tone: var(--neo-text);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--neo-spacing);
+  padding: var(--neo-spacing) calc(var(--neo-spacing) * 1.25);
+  border-radius: calc(var(--neo-radius) * 1.3);
+  color: var(--neo-text);
+
+  @include neo-clay;
+  @include neo-raised(0.9);
+
+  &__icon {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.75rem;
+    border-radius: 50%;
+    background: var(--neo-surface);
+    color: var(--_tone);
+    @include neo-inset(0.45);
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0 0 0.125rem;
+    color: var(--_tone);
+    font-weight: 700;
+  }
+
+  &__message {
+    margin: 0;
+    color: var(--neo-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  &--dismissible {
+    padding-right: 3.5rem;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--neo-text-muted);
+    cursor: pointer;
+
+    @include neo-transition;
+    @include neo-focus;
+
+    &:hover {
+      color: var(--neo-text);
+    }
+
+    &:active {
+      @include neo-inset(0.35);
+    }
+  }
+
+  // Mixing the tone with the text color keeps it readable on any clay.
+  &--info,
+  &--primary {
+    --_tone: var(--neo-focus);
+  }
+
+  &--success {
+    --_tone: color-mix(in oklab, var(--neo-success) 64%, var(--neo-text));
+  }
+
+  &--warning {
+    --_tone: color-mix(in oklab, var(--neo-warning) 34%, var(--neo-text));
+  }
+
+  &--danger {
+    --_tone: color-mix(in oklab, var(--neo-danger) 64%, var(--neo-text));
+  }
+
+  &--subtle {
+    border: 1px solid var(--neo-border);
+    background: transparent;
+    box-shadow: none;
+  }
+}

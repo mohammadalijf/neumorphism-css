@@ -1,0 +1,67 @@
+// ==========================================================================
+// Tokens — the public theming API
+//
+// Everything is derived from a few custom properties. Change --neo-bg and the
+// highlights, shade and muted text re-derive from it.
+// ==========================================================================
+
+@use 'mixins' as *;
+
+// Values computed from other tokens. Declared for each theme root, because a
+// custom property resolves its var()s on the element that declares it.
+@mixin derived {
+  --neo-surface: var(--neo-bg);
+  --neo-knob: var(--neo-surface); // toggle and slider handles
+  --neo-text-muted: color-mix(in oklab, var(--neo-text) 76%, var(--neo-bg));
+  --neo-border: color-mix(in oklab, var(--neo-text) 9%, transparent);
+  --neo-focus: color-mix(in oklab, var(--neo-primary) 58%, var(--neo-text));
+
+  // Text on a filled tone. Computed where relative colors are supported, so
+  // a pale custom --neo-primary gets dark text without any extra work.
+  --neo-on-primary: #fff;
+  --neo-on-success: #fff;
+  --neo-on-warning: #000;
+  --neo-on-danger: #fff;
+
+  @supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+    @each $tone in primary, success, warning, danger {
+      --neo-on-#{$tone}: #{readable-on('var(--neo-#{$tone})')};
+    }
+  }
+}
+
+:root,
+[data-theme='light'] {
+  /* Color */
+  --neo-bg: #e4e8ef;
+  --neo-text: #2c3444;
+  --neo-primary: #4c57e0;
+  --neo-success: #14773c;
+  --neo-warning: #f2a93b;
+  --neo-danger: #cf2b3a;
+
+  /* Light and shade */
+  --neo-shadow-light: color-mix(in oklab, #fff 88%, var(--neo-bg));
+  --neo-shadow-dark: color-mix(in oklab, #000 19%, var(--neo-bg));
+  --neo-edge: rgb(255 255 255 / 0.65);
+  --neo-sheen: linear-gradient(145deg, rgb(255 255 255 / 0.4), rgb(0 0 0 / 0.025));
+  --neo-gloss: linear-gradient(145deg, rgb(255 255 255 / 0.11), rgb(0 0 0 / 0.08));
+
+  @include derived;
+}
+
+:root {
+  /* Depth */
+  --neo-elevation: 6px;
+  --neo-blur: 14px;
+
+  /* Shape */
+  --neo-radius: 14px;
+  --neo-radius-sm: 8px;
+  --neo-radius-lg: 26px;
+  --neo-spacing: 1rem;
+
+  /* Motion */
+  --neo-duration: 200ms;
+  --neo-easing: cubic-bezier(0.2, 0, 0, 1);
+}

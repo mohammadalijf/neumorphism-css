@@ -1,0 +1,62 @@
+// ==========================================================================
+// Toggle — a groove with a sliding clay knob
+//
+// The knob lives inside the track, so state is read with :has().
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-toggle {
+  @include neo-choice;
+
+  input {
+    @include neo-visually-hidden;
+  }
+}
+
+.neo-toggle__track {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25em;
+  height: 1.875em;
+  border: 1px solid var(--neo-border);
+  border-radius: 999px;
+  background: var(--neo-surface);
+
+  @include neo-inset(0.5);
+  @include neo-transition;
+}
+
+.neo-toggle__thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.2em;
+  width: 1.375em;
+  height: 1.375em;
+  border-radius: 50%;
+  background: var(--neo-sheen) var(--neo-knob);
+  translate: 0 -50%;
+
+  // Only shade: a highlight would glow against the groove.
+  box-shadow:
+    1px 2px 5px color-mix(in oklab, #000 34%, transparent),
+    inset 1px 1px 1px var(--neo-edge);
+
+  @include neo-transition;
+}
+
+.neo-toggle:has(input:checked) {
+  .neo-toggle__track {
+    border-color: transparent;
+    @include neo-filled-inset(var(--neo-primary));
+  }
+
+  .neo-toggle__thumb {
+    background: linear-gradient(145deg, #fff, #dfe2ea);
+    translate: calc(3.25em - 1.375em - 0.4em - 2px) -50%;
+  }
+}
+
+.neo-toggle:has(input:focus-visible) .neo-toggle__track {
+  @include neo-focus-ring;
+}

@@ -1,0 +1,40 @@
+// ==========================================================================
+// Input — a well pressed into the clay
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-input {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+
+  @include neo-field;
+
+  &::-webkit-search-decoration,
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+.neo-input--sm {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: calc(var(--neo-radius) * 0.8);
+  font-size: 0.875rem;
+}
+
+.neo-input--lg {
+  min-height: 3.375rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: calc(var(--neo-radius) * 1.2);
+  font-size: 1.125rem;
+}
+
+// Prefer aria-invalid="true", which also tells assistive technology.
+.neo-input--error {
+  border-color: var(--neo-danger);
+}
+
+.neo-input--success {
+  border-color: var(--neo-success);
+}

@@ -1,0 +1,50 @@
+// ==========================================================================
+// Radio — a round well with a bead that drops in
+//
+// Same structure as the checkbox. .neo-radio__dot is an accepted alias for
+// .neo-radio__circle.
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-radio {
+  @include neo-choice;
+
+  input {
+    @include neo-visually-hidden;
+  }
+}
+
+.neo-radio__circle,
+.neo-radio__dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 1.5em;
+  border: 1px solid var(--neo-border);
+  border-radius: 50%;
+  background: var(--neo-surface);
+
+  @include neo-inset(0.4);
+  @include neo-transition;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0.32em;
+    border-radius: 50%;
+    background: var(--neo-gloss) var(--neo-primary);
+    box-shadow: 1px 1px 3px var(--neo-shadow-dark);
+    transform: scale(0);
+
+    @include neo-transition;
+  }
+}
+
+.neo-radio input:checked ~ :is(.neo-radio__circle, .neo-radio__dot)::after {
+  transform: none;
+}
+
+.neo-radio input:focus-visible ~ :is(.neo-radio__circle, .neo-radio__dot) {
+  @include neo-focus-ring;
+}

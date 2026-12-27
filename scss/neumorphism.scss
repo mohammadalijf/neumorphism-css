@@ -1,0 +1,106 @@
+// ==========================================================================
+// Neumorphism CSS — entry point
+//
+// A CSS-only neumorphism design system. Link or copy the compiled
+// neumorphism.css to consume it; this SCSS tree is the source it builds from.
+//
+// Every visual property is driven by the --neo-* custom properties declared in
+// _tokens.scss, so re-theming the whole library means overriding a handful of
+// tokens (see the README for the full theming API).
+// ==========================================================================
+
+@use 'tokens';
+@use 'mixins';
+
+// --------------------------------------------------------------------------
+// Components
+// --------------------------------------------------------------------------
+@use 'components/button';
+@use 'components/input';
+@use 'components/textarea';
+@use 'components/select';
+@use 'components/checkbox';
+@use 'components/radio';
+@use 'components/toggle';
+@use 'components/slider';
+@use 'components/progress';
+@use 'components/card';
+@use 'components/badge';
+@use 'components/alert';
+@use 'components/tabs';
+@use 'components/tooltip';
+
+// --------------------------------------------------------------------------
+// Built-in dark preset, scoped to [data-theme="dark"].
+// --------------------------------------------------------------------------
+@use 'dark';
+
+// ==========================================================================
+// Base & compatibility
+//
+// Scoped base styles only — no global reset. The library never stomps on host
+// page styles: it only touches elements that opt in with a neo-* class.
+// ==========================================================================
+
+// Predictable sizing for every component and its internal parts, without a
+// global `*` reset that would leak into the host page.
+[class^='neo-'],
+[class*=' neo-'],
+[class^='neo-'] *,
+[class*=' neo-'] * {
+  box-sizing: border-box;
+}
+
+// Honour prefers-reduced-motion: state changes become instant.
+@media (prefers-reduced-motion: reduce) {
+  [class^='neo-'],
+  [class*=' neo-'],
+  [class^='neo-'] *,
+  [class*=' neo-'] *,
+  [class^='neo-']::before,
+  [class^='neo-']::after,
+  [class^='neo-'] *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+// Relief is subtle by nature; give it real edges for people who ask for them.
+@media (prefers-contrast: more) {
+  .neo-btn,
+  .neo-card,
+  .neo-input,
+  .neo-textarea,
+  .neo-select,
+  .neo-checkbox__box,
+  .neo-radio__circle,
+  .neo-toggle__track,
+  .neo-progress {
+    border: 1px solid var(--neo-text-muted);
+  }
+}
+
+// Forced Colors Mode drops shadows and replaces fills, so redraw the parts
+// that carry state with system colors.
+@media (forced-colors: active) {
+  .neo-radio__circle::after,
+  .neo-toggle__thumb {
+    background: CanvasText;
+  }
+
+  .neo-checkbox__box::after {
+    border-color: CanvasText;
+  }
+
+  .neo-toggle:has(input:checked) .neo-toggle__track,
+  .neo-tabs__tab:has(input:checked),
+  .neo-progress__bar {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .neo-toggle:has(input:checked) .neo-toggle__thumb {
+    background: HighlightText;
+  }
+}

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neumorphism CSS: component gallery</title>
+  <meta name="description" content="Soft, sculpted form controls and surfaces in plain CSS.">
+  <script>
+    // Before first paint, so the saved theme never flashes.
+    (function () {
+      var root = document.documentElement, saved = {};
+      try { saved = JSON.parse(localStorage.getItem('neo-demo')) || {}; } catch (e) {}
+      root.dataset.theme = saved.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (saved.clay) root.dataset.clay = saved.clay;
+      if (saved.accent) root.dataset.accent = saved.accent;
+      if (saved.bg) root.style.setProperty('--neo-bg', saved.bg);
+      if (saved.primary) root.style.setProperty('--neo-primary', saved.primary);
+    })();
+  </script>
+  <link rel="stylesheet" href="neumorphism.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6v12l-9-6ZM6 6v12"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6v12l9-6ZM18 6v12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v7M12 6v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 5v8M12 18v.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="themebar" role="region" aria-label="Theme">
+    <div class="swatches" role="group" aria-labelledby="clay-label">
+      <span id="clay-label">Clay</span>
+      <input type="radio" name="clay" value="mist" style="--swatch:#dce3ee" aria-label="Mist" title="Mist" checked>
+      <input type="radio" name="clay" value="sand" style="--swatch:#ebe0d0" aria-label="Sand" title="Sand">
+      <input type="radio" name="clay" value="sage" style="--swatch:#d3e0d2" aria-label="Sage" title="Sage">
+      <input type="radio" name="clay" value="rose" style="--swatch:#efdadc" aria-label="Rose" title="Rose">
+      <input type="color" id="customClay" value="#c9dfe6" aria-label="Custom clay color" title="Custom clay color">
+    </div>
+    <div class="swatches" role="group" aria-labelledby="accent-label">
+      <span id="accent-label">Accent</span>
+      <input type="radio" name="accent" value="indigo" style="--swatch:#4c57e0" aria-label="Indigo" title="Indigo" checked>
+      <input type="radio" name="accent" value="teal" style="--swatch:#0a706b" aria-label="Teal" title="Teal">
+      <input type="radio" name="accent" value="coral" style="--swatch:#c23a25" aria-label="Coral" title="Coral">
+      <input type="radio" name="accent" value="plum" style="--swatch:#93358d" aria-label="Plum" title="Plum">
+      <input type="color" id="customAccent" value="#ffc53d" aria-label="Custom accent color" title="Custom accent color">
+    </div>
+    <label class="neo-toggle neo-toggle--sm">
+      <input type="checkbox" id="darkMode">
+      <span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span>
+      <span>Dark</span>
+    </label>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div>
+        <h1>Neumorphism CSS</h1>
+        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 14 components, and a whole theme from a single background color.</p>
+        <div class="cluster">
+          <a class="neo-btn neo-btn--primary neo-btn--lg" href="#buttons">See the components</a>
+          <a class="neo-btn neo-btn--lg" href="https://github.com/mohammadalijf/neumorphism-css">View on GitHub</a>
+        </div>
+      </div>
+
+      <section class="neo-card player" aria-label="Example: music player">
+        <div class="art" aria-hidden="true"></div>
+        <div class="player__title">
+          <div>
+            <h2>Low Tide</h2>
+            <p>Harbour Lights</p>
+          </div>
+          <button class="neo-btn neo-btn--icon" aria-label="Add to favourites"><svg class="icon"><use href="#i-heart"/></svg></button>
+        </div>
+        <div>
+          <input type="range" class="neo-slider" min="0" max="100" value="38" style="--neo-value:38" aria-label="Position in track">
+          <div class="player__time"><span>1:24</span><span>3:41</span></div>
+        </div>
+        <div class="player__keys">
+          <button class="neo-btn neo-btn--icon neo-btn--lg" aria-label="Previous"><svg class="icon"><use href="#i-prev"/></svg></button>
+          <button class="neo-btn neo-btn--icon neo-btn--primary play" aria-label="Pause"><svg class="icon"><use href="#i-pause"/></svg></button>
+          <button class="neo-btn neo-btn--icon neo-btn--lg" aria-label="Next"><svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+      </section>
+    </header>
+
+    <section class="spec" id="buttons">
+      <header><h2>Buttons</h2><p>Hover to lift, press to sink. Works on links too.</p></header>
+      <div class="stack">
+        <div class="cluster">
+          <button class="neo-btn">Default</button>
+          <button class="neo-btn neo-btn--primary">Primary</button>
+          <button class="neo-btn neo-btn--success">Success</button>
+          <button class="neo-btn neo-btn--warning">Warning</button>
+          <button class="neo-btn neo-btn--danger">Danger</button>
+        </div>
+        <div class="cluster">
+          <button class="neo-btn neo-btn--outline">Outline</button>
+          <button class="neo-btn neo-btn--ghost">Ghost</button>
+          <button class="neo-btn" disabled>Disabled</button>
+          <button class="neo-btn neo-btn--icon" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+        </div>
+        <div class="cluster">
+          <button class="neo-btn neo-btn--sm">Small</button>
+          <button class="neo-btn">Base</button>
+          <button class="neo-btn neo-btn--lg">Large</button>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;button class="neo-btn neo-btn--primary"&gt;Save&lt;/button&gt;
+&lt;button class="neo-btn neo-btn--icon" aria-label="Search"&gt;…&lt;/button&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="inputs">
+      <header><h2>Text inputs</h2><p>Wells pressed into the surface, in three sizes.</p></header>
+      <div class="stack">
+        <div class="pair">
+          <label class="field">Full name <input type="text" class="neo-input" placeholder="Ada Lovelace" autocomplete="off"></label>
+          <label class="field">Search <input type="search" class="neo-input" placeholder="Search components"></label>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="neo-input" value="ada@example" aria-invalid="true" aria-describedby="email-error" autocomplete="off">
+            <span class="error" id="email-error">Add the ending, such as .com</span>
+          </div>
+          <label class="field">Account ID <input type="text" class="neo-input" value="NC-20481" disabled></label>
+        </div>
+        <div class="trio">
+          <input type="text" class="neo-input neo-input--sm" placeholder="Small" aria-label="Small input">
+          <input type="text" class="neo-input" placeholder="Base" aria-label="Base input">
+          <input type="text" class="neo-input neo-input--lg" placeholder="Large" aria-label="Large input">
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;input type="text" class="neo-input" placeholder="Ada Lovelace"&gt;
+&lt;input type="email" class="neo-input" aria-invalid="true"&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="select">
+      <header><h2>Select and textarea</h2><p>A select is raised because you press it. A textarea is sunken because you fill it.</p></header>
+      <div class="stack">
+        <div class="pair">
+          <div class="stack">
+            <label class="field">Room
+              <select class="neo-select" id="room"><option>Living room</option><option>Kitchen</option><option>Studio</option><option>Bedroom</option><option disabled>Garage (offline)</option></select>
+            </label>
+            <label class="field">Region
+              <select class="neo-select" disabled><option>Not available yet</option></select>
+            </label>
+          </div>
+          <label class="field">Notes <textarea class="neo-textarea" rows="5" placeholder="Anything we should know?"></textarea></label>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;!-- Plain HTML. Chrome, Edge and Safari 27+ style the open list too. --&gt;
+&lt;select class="neo-select"&gt;
+  &lt;option&gt;Living room&lt;/option&gt;
+  &lt;option&gt;Kitchen&lt;/option&gt;
+&lt;/select&gt;
+&lt;textarea class="neo-textarea"&gt;&lt;/textarea&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="choices">
+      <header><h2>Checkbox, radio, toggle</h2><p>Native inputs underneath, so keyboards and forms just work.</p></header>
+      <div class="stack">
+        <div class="trio">
+          <fieldset class="choices">
+            <legend>Checkbox</legend>
+            <label class="neo-checkbox"><input type="checkbox" checked><span class="neo-checkbox__box" aria-hidden="true"></span> Weekly summary</label>
+            <label class="neo-checkbox"><input type="checkbox"><span class="neo-checkbox__box" aria-hidden="true"></span> Product news</label>
+            <label class="neo-checkbox"><input type="checkbox" data-indeterminate><span class="neo-checkbox__box" aria-hidden="true"></span> Some selected</label>
+            <label class="neo-checkbox"><input type="checkbox" checked disabled><span class="neo-checkbox__box" aria-hidden="true"></span> Security notices</label>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>Radio</legend>
+            <label class="neo-radio"><input type="radio" name="speed" checked><span class="neo-radio__circle" aria-hidden="true"></span> Standard</label>
+            <label class="neo-radio"><input type="radio" name="speed"><span class="neo-radio__circle" aria-hidden="true"></span> Express</label>
+            <label class="neo-radio"><input type="radio" name="speed"><span class="neo-radio__circle" aria-hidden="true"></span> Pick up</label>
+            <label class="neo-radio"><input type="radio" name="speed" disabled><span class="neo-radio__circle" aria-hidden="true"></span> Drone</label>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>Toggle</legend>
+            <label class="neo-toggle"><input type="checkbox" checked><span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span> Wi-Fi</label>
+            <label class="neo-toggle"><input type="checkbox"><span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span> Bluetooth</label>
+            <label class="neo-toggle"><input type="checkbox" checked><span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span> Night light</label>
+            <label class="neo-toggle"><input type="checkbox" disabled><span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span> Hotspot</label>
+          </fieldset>
+        </div>
+        <div class="trio">
+          <div class="cluster">
+            <label class="neo-checkbox neo-checkbox--sm"><input type="checkbox" checked><span class="neo-checkbox__box" aria-hidden="true"></span> Small</label>
+            <label class="neo-checkbox neo-checkbox--lg"><input type="checkbox" checked><span class="neo-checkbox__box" aria-hidden="true"></span> Large</label>
+          </div>
+          <div class="cluster">
+            <label class="neo-radio neo-radio--sm"><input type="radio" name="size"><span class="neo-radio__circle" aria-hidden="true"></span> Small</label>
+            <label class="neo-radio neo-radio--lg"><input type="radio" name="size" checked><span class="neo-radio__circle" aria-hidden="true"></span> Large</label>
+          </div>
+          <div class="cluster">
+            <label class="neo-toggle neo-toggle--sm"><input type="checkbox" checked><span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span> Small</label>
+            <label class="neo-toggle neo-toggle--lg"><input type="checkbox" checked><span class="neo-toggle__track" aria-hidden="true"><span class="neo-toggle__thumb"></span></span> Large</label>
+          </div>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;label class="neo-checkbox"&gt;
+  &lt;input type="checkbox"&gt;
+  &lt;span class="neo-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt; Weekly summary
+&lt;/label&gt;
+
+&lt;label class="neo-radio"&gt;
+  &lt;input type="radio" name="speed"&gt;
+  &lt;span class="neo-radio__circle" aria-hidden="true"&gt;&lt;/span&gt; Express
+&lt;/label&gt;
+
+&lt;label class="neo-toggle"&gt;
+  &lt;input type="checkbox"&gt;
+  &lt;span class="neo-toggle__track" aria-hidden="true"&gt;&lt;span class="neo-toggle__thumb"&gt;&lt;/span&gt;&lt;/span&gt; Wi-Fi
+&lt;/label&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="sliders">
+      <header><h2>Slider and progress</h2><p>Grooves that fill with your accent color.</p></header>
+      <div class="stack">
+        <div class="pair">
+          <div class="stack">
+            <label class="field">Volume <input type="range" class="neo-slider" value="64" style="--neo-value:64"></label>
+            <label class="field">Balance (locked) <input type="range" class="neo-slider" value="50" style="--neo-value:50" disabled></label>
+          </div>
+          <div class="stack">
+            <label class="field">Uploading, 72% <progress class="neo-progress" value="72" max="100"></progress></label>
+            <label class="field">Connecting <progress class="neo-progress"></progress></label>
+          </div>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;input type="range" class="neo-slider" value="64" style="--neo-value: 64"&gt;
+&lt;progress class="neo-progress" value="72" max="100"&gt;&lt;/progress&gt;
+
+&lt;!-- Optional: keep the fill in step with the knob --&gt;
+slider.oninput = () =&gt; slider.style.setProperty('--neo-value', slider.value)</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="cards">
+      <header><h2>Cards</h2><p>Raised by default. Flat ones are pressed in.</p></header>
+      <div class="stack">
+        <div class="trio">
+          <article class="neo-card">
+            <div class="neo-card__header"><h3 class="neo-card__title">Storage</h3><span class="neo-badge neo-badge--primary neo-badge--sm">Pro</span></div>
+            <div class="neo-card__body">148 GB of 200 GB used across three devices.</div>
+            <div class="neo-card__footer"><button class="neo-btn neo-btn--sm">Manage</button></div>
+          </article>
+          <article class="neo-card neo-card--flat">
+            <h3 class="neo-card__title">Flat</h3>
+            <div class="neo-card__body">Sunken into the page. Good for quiet, secondary content or an empty drop area.</div>
+          </article>
+          <article class="neo-card neo-card--outline">
+            <h3 class="neo-card__title">Outline</h3>
+            <div class="neo-card__body">No relief at all, for when a page already has plenty of it.</div>
+          </article>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;article class="neo-card"&gt;
+  &lt;div class="neo-card__header"&gt;&lt;h3 class="neo-card__title"&gt;Storage&lt;/h3&gt;&lt;/div&gt;
+  &lt;div class="neo-card__body"&gt;…&lt;/div&gt;
+  &lt;div class="neo-card__footer"&gt;…&lt;/div&gt;
+&lt;/article&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="badges">
+      <header><h2>Badges</h2><p>Small pebbles for status and counts.</p></header>
+      <div class="stack">
+        <div class="cluster">
+          <span class="neo-badge">Default</span>
+          <span class="neo-badge neo-badge--primary">Primary</span>
+          <span class="neo-badge neo-badge--success">Success</span>
+          <span class="neo-badge neo-badge--warning">Warning</span>
+          <span class="neo-badge neo-badge--danger">Danger</span>
+          <span class="neo-badge neo-badge--subtle">Subtle</span>
+        </div>
+        <div class="cluster">
+          <span class="neo-badge neo-badge--sm">Small</span>
+          <span class="neo-badge">Base</span>
+          <span class="neo-badge neo-badge--lg">Large</span>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;span class="neo-badge neo-badge--success"&gt;Paid&lt;/span&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="alerts">
+      <header><h2>Alerts</h2><p>An icon, a title and a message, so meaning never rests on color.</p></header>
+      <div class="stack">
+        <div class="pair">
+          <div class="neo-alert neo-alert--info">
+            <svg class="neo-alert__icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <div class="neo-alert__content"><p class="neo-alert__title">Update ready</p><p class="neo-alert__message">Restart when it suits you.</p></div>
+          </div>
+          <div class="neo-alert neo-alert--success">
+            <svg class="neo-alert__icon" aria-hidden="true"><use href="#i-check"/></svg>
+            <div class="neo-alert__content"><p class="neo-alert__title">Changes saved</p><p class="neo-alert__message">Everyone can see them now.</p></div>
+          </div>
+          <div class="neo-alert neo-alert--warning">
+            <svg class="neo-alert__icon" aria-hidden="true"><use href="#i-warn"/></svg>
+            <div class="neo-alert__content"><p class="neo-alert__title">Storage almost full</p><p class="neo-alert__message">You have 2 GB left.</p></div>
+          </div>
+          <div class="neo-alert neo-alert--danger">
+            <svg class="neo-alert__icon" aria-hidden="true"><use href="#i-close"/></svg>
+            <div class="neo-alert__content"><p class="neo-alert__title">Payment declined</p><p class="neo-alert__message">Try another card.</p></div>
+          </div>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;div class="neo-alert neo-alert--success"&gt;
+  &lt;svg class="neo-alert__icon"&gt;…&lt;/svg&gt;
+  &lt;div class="neo-alert__content"&gt;
+    &lt;p class="neo-alert__title"&gt;Changes saved&lt;/p&gt;
+    &lt;p class="neo-alert__message"&gt;Everyone can see them now.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="tabs">
+      <header><h2>Tabs</h2><p>Radio inputs do the switching. Use the arrow keys.</p></header>
+      <div class="stack">
+        <div class="neo-tabs">
+          <div class="neo-tabs__list" role="radiogroup" aria-label="Period">
+            <label class="neo-tabs__tab"><input type="radio" name="period" checked>Day</label>
+            <label class="neo-tabs__tab"><input type="radio" name="period">Week</label>
+            <label class="neo-tabs__tab"><input type="radio" name="period">Month</label>
+          </div>
+          <div class="neo-tabs__panel">You walked 6,204 steps today.</div>
+          <div class="neo-tabs__panel">You walked 41,870 steps this week.</div>
+          <div class="neo-tabs__panel">You walked 178,315 steps this month.</div>
+        </div>
+        <div class="pair">
+          <div class="neo-tabs neo-tabs--pill">
+            <div class="neo-tabs__list" role="radiogroup" aria-label="Pill example">
+              <label class="neo-tabs__tab"><input type="radio" name="pill">List</label>
+              <label class="neo-tabs__tab"><input type="radio" name="pill" checked>Board</label>
+            </div>
+            <div class="neo-tabs__panel">Tasks in a single column.</div>
+            <div class="neo-tabs__panel">Tasks grouped by status.</div>
+          </div>
+          <div class="neo-tabs neo-tabs--underline">
+            <div class="neo-tabs__list" role="radiogroup" aria-label="Underline example">
+              <label class="neo-tabs__tab"><input type="radio" name="line" checked>Overview</label>
+              <label class="neo-tabs__tab"><input type="radio" name="line">Activity</label>
+            </div>
+            <div class="neo-tabs__panel">Created in March by Ada.</div>
+            <div class="neo-tabs__panel">Last edited an hour ago.</div>
+          </div>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;div class="neo-tabs"&gt;
+  &lt;div class="neo-tabs__list" role="radiogroup" aria-label="Period"&gt;
+    &lt;label class="neo-tabs__tab"&gt;&lt;input type="radio" name="period" checked&gt;Day&lt;/label&gt;
+    &lt;label class="neo-tabs__tab"&gt;&lt;input type="radio" name="period"&gt;Week&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="neo-tabs__panel"&gt;…&lt;/div&gt;
+  &lt;div class="neo-tabs__panel"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="tooltips">
+      <header><h2>Tooltips</h2><p>Shown on hover and keyboard focus.</p></header>
+      <div class="stack">
+        <div class="cluster">
+          <span class="neo-tooltip" data-tooltip="Sits above"><button class="neo-btn" aria-description="Sits above">Top</button></span>
+          <span class="neo-tooltip neo-tooltip--bottom" data-tooltip="Sits below"><button class="neo-btn" aria-description="Sits below">Bottom</button></span>
+          <span class="neo-tooltip neo-tooltip--left" data-tooltip="To the left"><button class="neo-btn" aria-description="To the left">Left</button></span>
+          <span class="neo-tooltip neo-tooltip--right" data-tooltip="To the right"><button class="neo-btn" aria-description="To the right">Right</button></span>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;span class="neo-tooltip neo-tooltip--right" data-tooltip="To the right"&gt;
+  &lt;button class="neo-btn" aria-description="To the right"&gt;Right&lt;/button&gt;
+&lt;/span&gt;</code></pre></details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

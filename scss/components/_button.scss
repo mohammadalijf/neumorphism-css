@@ -1,0 +1,112 @@
+// ==========================================================================
+// Button — raised clay that sinks when pressed
+//
+// Works on <button> and <a>.
+// Variants: primary, success, warning, danger, outline, ghost.
+// Shapes and sizes: icon, sm, lg.
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.375rem;
+  border-radius: var(--neo-radius);
+  color: var(--neo-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+
+  @include neo-clay;
+  @include neo-raised(0.8);
+  @include neo-transition;
+  @include neo-focus;
+
+  @include neo-hover {
+    @include neo-raised(1.1);
+  }
+
+  &:active {
+    @include neo-inset;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    @include neo-raised(0.4);
+  }
+}
+
+@each $tone in primary, success, warning, danger {
+  .neo-btn--#{$tone} {
+    @include neo-filled(var(--neo-#{$tone}), var(--neo-on-#{$tone}));
+
+    &:active {
+      @include neo-filled-inset(var(--neo-#{$tone}));
+    }
+  }
+}
+
+.neo-btn--outline {
+  border: 2px solid var(--neo-focus);
+  background: var(--neo-surface);
+  color: var(--neo-focus);
+}
+
+// Flush with the page until you touch it.
+.neo-btn--ghost {
+  &,
+  &:disabled {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  @include neo-hover {
+    background: color-mix(in oklab, var(--neo-text) 6%, transparent);
+    box-shadow: none;
+  }
+
+  &:active {
+    @include neo-inset(0.4);
+  }
+}
+
+.neo-btn--sm {
+  min-height: 2.25rem;
+  padding: 0.375rem 1rem;
+  border-radius: calc(var(--neo-radius) * 0.8);
+  font-size: 0.875rem;
+}
+
+.neo-btn--lg {
+  min-height: 3.375rem;
+  padding: 0.875rem 1.875rem;
+  border-radius: calc(var(--neo-radius) * 1.2);
+  font-size: 1.125rem;
+}
+
+// Round, for a single icon. Give it an aria-label.
+.neo-btn--icon {
+  flex-shrink: 0;
+  width: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+
+  &.neo-btn--sm {
+    width: 2.25rem;
+  }
+
+  &.neo-btn--lg {
+    width: 3.375rem;
+  }
+}

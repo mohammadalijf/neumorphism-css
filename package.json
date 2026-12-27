@@ -1,0 +1,14 @@
+{
+  "name": "neumorphism-css",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.16.1",
+  "description": "Build-only harness for the neumorphism CSS library. The distributed artifact is the compiled neumorphism.css at the repo root.",
+  "scripts": {
+    "build": "sass --no-source-map --style=expanded scss/neumorphism.scss neumorphism.css && cp neumorphism.css demo/neumorphism.css",
+    "watch": "sass --watch --no-source-map --style=expanded scss/neumorphism.scss demo/neumorphism.css"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

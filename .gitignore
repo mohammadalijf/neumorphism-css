@@ -1,0 +1,14 @@
+node_modules/
+.sass-cache/
+*.css.map
+
+# Build output (pnpm build)
+/neumorphism.css
+/demo/neumorphism.css
+
+.DS_Store
+
+# Agent/skill configuration (not distributed)
+.agents/
+.claude/
+skills-lock.json

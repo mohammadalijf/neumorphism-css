@@ -1,0 +1,192 @@
+// ==========================================================================
+// Mixins — the neumorphic shadow engine
+//
+// One light source, top-left. Raised surfaces catch light on the top-left and
+// drop shade to the bottom-right; pressed surfaces are the exact inverse.
+//
+// Every stack has the same four slots (outer light, outer shade, inner shade,
+// inner light), so the browser can interpolate raised <-> pressed smoothly.
+//
+// $k scales the depth to the size of the part: a checkbox needs far less
+// relief than a card. Both offset and blur stay driven by the public tokens.
+// ==========================================================================
+
+@function _offset($k) {
+  @return calc(var(--neo-elevation) * #{$k});
+}
+
+@function _blur($k) {
+  @return calc(var(--neo-blur) * #{$k});
+}
+
+// Black or white, whichever is readable on $color (WCAG relative luminance).
+// Use inside @supports; see _tokens.scss.
+@function readable-on($color) {
+  $y: 'max(0, sign(0.17913 - y))';
+  @return #{'color(from #{$color} xyz calc(#{$y} * 0.9505) calc(#{$y}) calc(#{$y} * 1.089))'};
+}
+
+@mixin neo-raised($k: 1) {
+  box-shadow:
+    _offset(-$k) _offset(-$k) _blur($k) var(--neo-shadow-light),
+    _offset($k) _offset($k) _blur($k) var(--neo-shadow-dark),
+    inset 0 0 0 var(--neo-shadow-dark),
+    inset 1px 1px 1px var(--neo-edge);
+}
+
+@mixin neo-inset($k: 0.6) {
+  box-shadow:
+    0 0 0 var(--neo-shadow-light),
+    0 0 0 var(--neo-shadow-dark),
+    inset _offset($k) _offset($k) _blur($k) var(--neo-shadow-dark),
+    inset _offset(-$k) _offset(-$k) _blur($k) var(--neo-shadow-light);
+}
+
+// Clay material. Forced Colors Mode removes shadows, so the part gets a real
+// outline there.
+@mixin neo-clay {
+  background: var(--neo-sheen) border-box var(--neo-surface);
+  border: 0;
+
+  @media (forced-colors: active) {
+    border: 1px solid;
+  }
+}
+
+// A surface filled with a tone, lit from the same direction as the clay.
+@mixin neo-filled($tone, $on) {
+  --neo-edge: rgb(255 255 255 / 0.28);
+  background: var(--neo-gloss) border-box $tone;
+  color: $on;
+}
+
+// Pressed-in and tinted: the "on" state of toggles.
+@mixin neo-filled-inset($tone) {
+  background: $tone;
+  box-shadow:
+    0 0 0 var(--neo-shadow-light),
+    0 0 0 var(--neo-shadow-dark),
+    inset 2px 2px 5px color-mix(in oklab, #000 35%, $tone),
+    inset -1px -1px 3px color-mix(in oklab, #fff 20%, $tone);
+}
+
+// A groove too thin for the full inset stack: shade under the top lip and a
+// line of light on the bottom one. Drawn over the fill without smudging it.
+@mixin neo-groove {
+  box-shadow:
+    inset 1px 2px 4px color-mix(in oklab, #000 24%, transparent),
+    0 1px 0 var(--neo-edge);
+}
+
+@mixin neo-focus-ring {
+  outline: 2px solid var(--neo-focus);
+  outline-offset: 3px;
+}
+
+@mixin neo-focus {
+  &:focus-visible {
+    @include neo-focus-ring;
+  }
+}
+
+@mixin neo-hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin neo-transition {
+  transition-property:
+    color, background-color, border-color, box-shadow, opacity, transform,
+    translate, scale;
+  transition-duration: var(--neo-duration);
+  transition-timing-function: var(--neo-easing);
+}
+
+// Keeps a native input focusable and in the accessibility tree while a
+// sibling draws the control.
+@mixin neo-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Shared label layout for checkbox, radio and toggle.
+@mixin neo-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 2.75rem;
+  color: var(--neo-text);
+  font-size: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+
+  &:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--sm {
+    min-height: 2.25rem;
+    font-size: 0.8125rem;
+  }
+
+  &--lg {
+    font-size: 1.25rem;
+  }
+}
+
+// Shared by input, textarea and select.
+@mixin neo-field {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--neo-border);
+  border-radius: var(--neo-radius);
+  background-color: var(--neo-surface);
+  color: var(--neo-text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  @include neo-inset;
+  @include neo-transition;
+
+  &::placeholder {
+    color: var(--neo-text-muted);
+    opacity: 1; // Firefox lowers it by default.
+  }
+
+  // Typing fields always show focus, including on click.
+  &:focus {
+    border-color: var(--neo-focus);
+    outline: 2px solid var(--neo-focus);
+    outline-offset: 0;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    resize: none;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--neo-danger);
+    outline: 1px solid var(--neo-danger);
+    outline-offset: 0;
+
+    &:focus {
+      outline-width: 2px;
+    }
+  }
+}

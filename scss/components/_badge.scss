@@ -1,0 +1,43 @@
+// ==========================================================================
+// Badge — a small pebble for status and counts
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  padding: 0.375em 0.85em;
+  border-radius: 999px;
+  color: var(--neo-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  @include neo-clay;
+  @include neo-raised(0.4);
+
+  @each $tone in primary, success, warning, danger {
+    &--#{$tone} {
+      @include neo-filled(var(--neo-#{$tone}), var(--neo-on-#{$tone}));
+    }
+  }
+
+  &--subtle {
+    border: 1px solid var(--neo-border);
+    background: transparent;
+    color: var(--neo-text-muted);
+    box-shadow: none;
+  }
+
+  &--sm {
+    font-size: 0.6875rem;
+  }
+
+  &--lg {
+    font-size: 0.9375rem;
+  }
+}
