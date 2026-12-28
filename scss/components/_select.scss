@@ -7,14 +7,9 @@
 // The open list is styled where the browser supports appearance: base-select.
 // Elsewhere, and on touch devices, the system's own list is used: phones have
 // better pickers than we could draw. The markup is the same either way.
-//
-// The chevron is a data-URI, which cannot read custom properties, so its grey
-// is chosen to read on light and dark clay.
 // ==========================================================================
 
 @use '../mixins' as *;
-
-$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8699' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3C/svg%3E");
 
 .neo-select {
   min-height: 2.75rem;
@@ -85,21 +80,14 @@ $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
         rotate: 180deg;
       }
 
-      // A list floats over other content, so it gets a plain drop shadow: the
-      // clay highlight would glow on whatever is underneath.
       &::picker(select) {
         box-sizing: border-box;
         max-height: 20rem;
         margin-block: 0.5rem;
         padding: 0.375rem;
-        border: 1px solid var(--neo-border);
-        border-radius: calc(var(--neo-radius) + 0.25rem);
-        background: var(--neo-sheen) border-box var(--neo-surface);
-        color: var(--neo-text);
-        box-shadow:
-          0 14px 30px -8px color-mix(in oklab, #000 32%, transparent),
-          0 3px 8px color-mix(in oklab, #000 10%, transparent),
-          inset 1px 1px 1px var(--neo-edge);
+
+        @include neo-floating;
+
         opacity: 0;
         translate: 0 -6px;
         transition:

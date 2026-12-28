@@ -19,6 +19,7 @@
 @use 'components/input';
 @use 'components/textarea';
 @use 'components/select';
+@use 'components/picker';
 @use 'components/checkbox';
 @use 'components/radio';
 @use 'components/toggle';
@@ -77,7 +78,9 @@
   .neo-radio__circle,
   .neo-toggle__track,
   .neo-progress,
-  .neo-table-wrap {
+  .neo-table-wrap,
+  .neo-picker__field,
+  .neo-picker__list {
     border: 1px solid var(--neo-text-muted);
   }
 

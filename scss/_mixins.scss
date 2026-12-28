@@ -11,6 +11,10 @@
 // relief than a card. Both offset and blur stay driven by the public tokens.
 // ==========================================================================
 
+// The arrow of select and picker. A data-URI cannot read custom properties, so
+// its grey is chosen to read on light and dark clay.
+$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8699' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3C/svg%3E");
+
 @function _offset($k) {
   @return calc(var(--neo-elevation) * #{$k});
 }
@@ -76,6 +80,19 @@
   box-shadow:
     inset 1px 2px 4px color-mix(in oklab, #000 24%, transparent),
     0 1px 0 var(--neo-edge);
+}
+
+// An open list floats over other content, so it gets a plain drop shadow: the
+// clay highlight would glow on whatever is underneath.
+@mixin neo-floating {
+  border: 1px solid var(--neo-border);
+  border-radius: calc(var(--neo-radius) + 0.25rem);
+  background: var(--neo-sheen) border-box var(--neo-surface);
+  color: var(--neo-text);
+  box-shadow:
+    0 14px 30px -8px color-mix(in oklab, #000 32%, transparent),
+    0 3px 8px color-mix(in oklab, #000 10%, transparent),
+    inset 1px 1px 1px var(--neo-edge);
 }
 
 @mixin neo-focus-ring {

@@ -62,7 +62,7 @@
     <header class="hero">
       <div>
         <h1>Neumorphism CSS</h1>
-        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 15 components, and a whole theme from a single background color.</p>
+        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 16 components, and a whole theme from a single background color.</p>
         <div class="cluster">
           <a class="neo-btn neo-btn--primary neo-btn--lg" href="#buttons">See the components</a>
           <a class="neo-btn neo-btn--lg" href="https://github.com/mohammadalijf/neumorphism-css">View on GitHub</a>
@@ -159,6 +159,120 @@
   &lt;option&gt;Kitchen&lt;/option&gt;
 &lt;/select&gt;
 &lt;textarea class="neo-textarea"&gt;&lt;/textarea&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="pickers">
+      <header><h2>Pickers</h2><p>One choice out of many. Type to search with the browser's own list, or open a styled one.</p></header>
+      <div class="stack">
+        <div class="pair">
+          <label class="field">City <span class="neo-picker"><input type="text" class="neo-picker__field" list="picker-cities" placeholder="Type to search" autocomplete="off"></span></label>
+          <div class="field">
+            <span>Styled list, without search</span>
+            <details class="neo-picker">
+              <summary class="neo-picker__field">Room</summary>
+              <div class="neo-picker__list" role="radiogroup" aria-label="Room">
+                <div role="group" aria-labelledby="picker-ground">
+                  <div class="neo-picker__group" id="picker-ground">Ground floor</div>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room"> Living room<span class="neo-picker__hint">Seats eight</span></label>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room" checked> Kitchen<span class="neo-picker__hint">Seats four</span></label>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room" disabled> Garage<span class="neo-picker__hint">Offline until Monday</span></label>
+                </div>
+                <div role="group" aria-labelledby="picker-upstairs">
+                  <div class="neo-picker__group" id="picker-upstairs">Upstairs</div>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room"> Studio<span class="neo-picker__hint">Faces north</span></label>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room"> Bedroom</label>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room"> Guest room</label>
+                  <label class="neo-picker__option"><input type="radio" name="picker-room"> Bathroom</label>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div class="field">
+            <label for="picker-invalid">Departure</label>
+            <div class="neo-picker"><input type="text" id="picker-invalid" class="neo-picker__field" list="picker-cities" value="Atlantis" aria-invalid="true" aria-describedby="picker-error" autocomplete="off"></div>
+            <span class="error" id="picker-error">Choose a city from the list</span>
+          </div>
+          <label class="field">Arrival <span class="neo-picker"><input type="text" class="neo-picker__field" list="picker-cities" value="Oslo" disabled></span></label>
+        </div>
+        <div class="trio">
+          <div class="neo-picker neo-picker--sm"><input type="text" class="neo-picker__field" list="picker-cities" placeholder="Small" aria-label="Small picker" autocomplete="off"></div>
+          <div class="neo-picker"><input type="text" class="neo-picker__field" list="picker-cities" placeholder="Base" aria-label="Base picker" autocomplete="off"></div>
+          <div class="neo-picker neo-picker--lg"><input type="text" class="neo-picker__field" list="picker-cities" placeholder="Large" aria-label="Large picker" autocomplete="off"></div>
+        </div>
+        <div class="trio">
+          <details class="neo-picker neo-picker--sm">
+            <summary class="neo-picker__field">Small</summary>
+            <div class="neo-picker__list" role="radiogroup" aria-label="Small">
+              <label class="neo-picker__option"><input type="radio" name="picker-small" checked> Daily</label>
+              <label class="neo-picker__option"><input type="radio" name="picker-small"> Weekly</label>
+              <label class="neo-picker__option"><input type="radio" name="picker-small"> Monthly</label>
+            </div>
+          </details>
+          <details class="neo-picker">
+            <summary class="neo-picker__field">Base</summary>
+            <div class="neo-picker__list" role="radiogroup" aria-label="Base">
+              <label class="neo-picker__option"><input type="radio" name="picker-base"> Daily</label>
+              <label class="neo-picker__option"><input type="radio" name="picker-base"> Weekly</label>
+              <label class="neo-picker__option"><input type="radio" name="picker-base"> Monthly</label>
+            </div>
+          </details>
+          <details class="neo-picker neo-picker--lg">
+            <summary class="neo-picker__field">Large</summary>
+            <div class="neo-picker__list" role="radiogroup" aria-label="Large">
+              <label class="neo-picker__option"><input type="radio" name="picker-large"> Daily</label>
+              <label class="neo-picker__option"><input type="radio" name="picker-large"> Weekly</label>
+              <label class="neo-picker__option"><input type="radio" name="picker-large"> Monthly</label>
+            </div>
+          </details>
+        </div>
+        <datalist id="picker-cities"><option value="Amsterdam"><option value="Athens"><option value="Austin"><option value="Barcelona"><option value="Bergen"><option value="Berlin"><option value="Bologna"><option value="Copenhagen"><option value="Dublin"><option value="Edinburgh"><option value="Ghent"><option value="Helsinki"><option value="Kyoto"><option value="Leeds"><option value="Lisbon"><option value="Ljubljana"><option value="Lyon"><option value="Montreal"><option value="Oslo"><option value="Porto"><option value="Prague"><option value="Turin"><option value="Vienna"><option value="Wellington"><option value="Zurich"></datalist>
+        <div class="pair">
+          <div class="field">
+            <span id="picker-app-label">The list alone, states from attributes</span>
+            <div class="neo-picker__list" role="listbox" aria-labelledby="picker-app-label">
+              <div class="neo-picker__option" role="option" aria-selected="true">Selected<span class="neo-picker__hint">aria-selected="true"</span></div>
+              <div class="neo-picker__option" role="option" aria-selected="false" data-active>Active<span class="neo-picker__hint">data-active</span></div>
+              <div class="neo-picker__option" role="option" aria-selected="false" aria-disabled="true">Disabled<span class="neo-picker__hint">aria-disabled="true"</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <span>Nothing to choose from</span>
+            <div class="neo-picker__list"><div class="neo-picker__empty">Nothing found</div></div>
+          </div>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;!-- Searchable: the browser filters the list as you type, and draws it --&gt;
+&lt;div class="neo-picker"&gt;
+  &lt;input class="neo-picker__field" list="cities" aria-label="City" autocomplete="off"&gt;
+  &lt;datalist id="cities"&gt;
+    &lt;option value="Lisbon"&gt;
+    &lt;option value="Oslo"&gt;
+  &lt;/datalist&gt;
+&lt;/div&gt;
+
+&lt;!-- Styled, without search --&gt;
+&lt;details class="neo-picker"&gt;
+  &lt;summary class="neo-picker__field"&gt;Room&lt;/summary&gt;
+  &lt;div class="neo-picker__list" role="radiogroup" aria-label="Room"&gt;
+    &lt;div role="group" aria-labelledby="upstairs"&gt;
+      &lt;div class="neo-picker__group" id="upstairs"&gt;Upstairs&lt;/div&gt;
+      &lt;label class="neo-picker__option"&gt;
+        &lt;input type="radio" name="room" value="studio" checked&gt; Studio
+        &lt;span class="neo-picker__hint"&gt;Second floor, faces north&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/details&gt;
+
+&lt;!-- The list alone, for an app with its own behavior --&gt;
+&lt;div class="neo-picker__list" role="listbox" aria-label="Room"&gt;
+  &lt;div class="neo-picker__option" role="option" aria-selected="true"&gt;Studio&lt;/div&gt;
+  &lt;div class="neo-picker__option" role="option" aria-selected="false" data-active&gt;Kitchen&lt;/div&gt;
+  &lt;div class="neo-picker__option" role="option" aria-selected="false" aria-disabled="true"&gt;Garage&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Nothing to choose from --&gt;
+&lt;div class="neo-picker__empty"&gt;Nothing found&lt;/div&gt;</code></pre></details>
       </div>
     </section>
 
