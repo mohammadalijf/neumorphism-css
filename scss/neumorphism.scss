@@ -83,7 +83,7 @@
   .neo-table-wrap,
   .neo-picker__field,
   .neo-picker__list,
-  .neo-divider {
+  .neo-divider:not(.neo-divider--label) {
     border: 1px solid var(--neo-text-muted);
   }
 
@@ -118,8 +118,9 @@
   }
 
   // The groove is shadows only, and shadows go here. Borders stay, so they
-  // draw the line instead.
-  .neo-divider,
+  // draw the line instead. The label's div keeps no border: its grooves are
+  // the pseudo-elements below.
+  .neo-divider:not(.neo-divider--label),
   .neo-divider--label::before,
   .neo-divider--label::after {
     border: 1px solid;

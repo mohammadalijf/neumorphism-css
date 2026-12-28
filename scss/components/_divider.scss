@@ -70,6 +70,7 @@ $thickness: 0.125rem;
       content: '';
       flex: 1 1 0;
       min-width: 2rem; // Both grooves stay visible.
+      box-sizing: border-box; // The compatibility borders stay inside the groove.
       height: $thickness;
       border-radius: 999px;
       box-shadow:
