@@ -206,11 +206,6 @@
 }
 
 .neo-table--sticky {
-  // Under the wrapper's outline: positioned parts, such as the checkboxes,
-  // would paint over it.
-  position: relative;
-  z-index: -1;
-
   thead th {
     position: sticky;
     top: 0;
