@@ -62,7 +62,7 @@
     <header class="hero">
       <div>
         <h1>Neumorphism CSS</h1>
-        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 17 components, and a whole theme from a single background color.</p>
+        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 18 components, and a whole theme from a single background color.</p>
         <div class="cluster">
           <a class="neo-btn neo-btn--primary neo-btn--lg" href="#buttons">See the components</a>
           <a class="neo-btn neo-btn--lg" href="https://github.com/mohammadalijf/neumorphism-css">View on GitHub</a>
@@ -1213,6 +1213,47 @@
         <footer class="neo-sheet__footer">
           <button class="neo-btn neo-btn--primary" popovertarget="sheet-pop" popovertargetaction="hide">Done</button>
         </footer>
+      </div>
+    </section>
+
+    <section class="spec" id="dividers">
+      <header><h2>Dividers</h2><p>Lines pressed into the clay. Plain HTML, no scripts, no state.</p></header>
+      <div class="stack">
+        <p>Content above, content below, one groove between.</p>
+        <hr class="neo-divider">
+        <p>The line fills its container in normal flow, in a flex column and inside a card.</p>
+
+        <div class="column">
+          <p>A flex column keeps the line full width, thanks to the reset margins.</p>
+          <hr class="neo-divider">
+          <p>And the text below it keeps its own width.</p>
+        </div>
+
+        <article class="neo-card">
+          <div class="neo-card__header"><h3 class="neo-card__title">Notifications</h3></div>
+          <div class="neo-card__body stack">
+            <p>Email me about activity on my account.</p>
+            <hr class="neo-divider">
+            <p>Email me about product news and tips.</p>
+          </div>
+        </article>
+
+        <div class="toolbar" role="toolbar" aria-label="Example toolbar">
+          <button class="neo-btn neo-btn--sm">Cut</button>
+          <button class="neo-btn neo-btn--sm">Copy</button>
+          <hr class="neo-divider neo-divider--vertical" aria-orientation="vertical">
+          <button class="neo-btn neo-btn--sm">Paste</button>
+        </div>
+
+        <div class="neo-divider neo-divider--label">or</div>
+
+        <div class="neo-divider neo-divider--label">Continue with a passkey, or an uncomfortably long label that has to wrap without pushing the grooves out of sight</div>
+
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;hr class="neo-divider"&gt;
+
+&lt;hr class="neo-divider neo-divider--vertical" aria-orientation="vertical"&gt;
+
+&lt;div class="neo-divider neo-divider--label"&gt;or&lt;/div&gt;</code></pre></details>
       </div>
     </section>
   </main>
