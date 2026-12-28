@@ -225,6 +225,24 @@ main {
 .choices { display: grid; justify-items: start; margin: 0; padding: 0; border: 0; }
 .choices legend { margin-bottom: 0.25rem; padding: 0; font-size: 0.9375rem; font-weight: 700; }
 
+/* Dividers demo: a flex column and a toolbar row. */
+.column { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--neo-sheen) var(--neo-bg);
+  box-shadow:
+    -3px -3px 8px var(--neo-shadow-light),
+    4px 6px 14px var(--neo-shadow-dark),
+    inset 1px 1px 1px var(--neo-edge);
+}
+
 details:not([class]) { font-size: 0.875rem; }
 
 summary:not([class]) {

@@ -32,6 +32,7 @@
 @use 'components/table';
 @use 'components/tooltip';
 @use 'components/sheet';
+@use 'components/divider';
 
 // --------------------------------------------------------------------------
 // Built-in dark preset, scoped to [data-theme="dark"].
@@ -81,7 +82,14 @@
   .neo-progress,
   .neo-table-wrap,
   .neo-picker__field,
-  .neo-picker__list {
+  .neo-picker__list,
+  .neo-divider:not(.neo-divider--label) {
+    border: 1px solid var(--neo-text-muted);
+  }
+
+  // The label's grooves are pseudo-elements, so they get the edge by hand.
+  .neo-divider--label::before,
+  .neo-divider--label::after {
     border: 1px solid var(--neo-text-muted);
   }
 
@@ -107,6 +115,16 @@
   // Both outlines are the same color here, so the focus ring moves outwards.
   .neo-table-wrap:has(> .neo-table--sticky):focus-visible {
     outline-offset: 3px;
+  }
+
+  // The groove is shadows only, and shadows go here. Borders stay, so they
+  // draw the line instead. The label's div keeps no border: its grooves are
+  // the pseudo-elements below.
+  .neo-divider:not(.neo-divider--label),
+  .neo-divider--label::before,
+  .neo-divider--label::after {
+    border: 1px solid;
+    box-shadow: none;
   }
 
   .neo-radio__circle::after,

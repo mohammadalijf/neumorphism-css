@@ -1,6 +1,6 @@
 # Neumorphism CSS
 
-A pure-CSS, token-driven neumorphic design system. 17 components, no JavaScript required.
+A pure-CSS, token-driven neumorphic design system. 18 components, no JavaScript required.
 
 **[See the live demo](https://mohammadalijf.github.io/neumorphism-css/)**
 
@@ -16,7 +16,7 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **Pure CSS**: No JavaScript required for any component
 - **Token-driven theming**: Every visual property derives from custom properties
 - **Built-in dark mode**: `[data-theme='dark']` preset included
-- **17 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, sheets, and more
+- **18 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, sheets, dividers, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
 - **Lightweight**: ~68KB total (uncompressed)
@@ -220,6 +220,11 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
     - Slides in and out. Firefox and Safari close it at once, without the slide
     - Give it a name with `aria-labelledby`, and a popover also `role="dialog"`
     - To clear the home indicator on phones, the page needs `viewport-fit=cover` in its viewport meta tag
+
+18. **Dividers** (`divider.scss`)
+    - A groove pressed into the clay, drawn from the shadow tokens
+    - Variants: `neo-divider--vertical` stands up in toolbars and rows; `neo-divider--label` puts a short text such as "or" between two grooves
+    - CSS and HTML only. An `<hr>` is announced as a separator; the label variant is a plain `<div>`, so screen readers read its text
 
 ## Accessibility
 
