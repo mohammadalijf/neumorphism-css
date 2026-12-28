@@ -57,6 +57,16 @@
   &:has(> .neo-table--sticky) {
     max-height: 70vh;
     scroll-padding-top: 3.5rem;
+
+    // At fractional zoom, and on the soft pixels of the rounded corners, rows
+    // behind the header show through along the edge. An outline isn't clipped
+    // by the scroller, so it can cover that seam. The focus ring takes its place.
+    outline: 2px solid var(--neo-surface);
+    outline-offset: -1px;
+
+    &:focus-visible {
+      outline-color: var(--neo-focus);
+    }
   }
 }
 
@@ -195,10 +205,19 @@
   }
 }
 
-.neo-table--sticky thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+.neo-table--sticky {
+  // Under the wrapper's outline: positioned parts, such as the checkboxes,
+  // would paint over it.
+  position: relative;
+  z-index: -1;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    // Covers the gap when zoom rounds the header a hair below the edge.
+    box-shadow: 0 -2px 0 var(--neo-surface);
+  }
 }
 
 .neo-table__group > th {

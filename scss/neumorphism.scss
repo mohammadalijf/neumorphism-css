@@ -81,6 +81,16 @@
     border: 1px solid var(--neo-text-muted);
   }
 
+  // This outline lies over the border. See _table.scss.
+  .neo-table-wrap:has(> .neo-table--sticky) {
+    outline-color: var(--neo-text-muted);
+
+    &:focus-visible {
+      outline-color: var(--neo-focus);
+      outline-offset: 3px;
+    }
+  }
+
   // Row lines.
   .neo-table {
     --neo-border: var(--neo-text-muted);
@@ -90,6 +100,11 @@
 // Forced Colors Mode drops shadows and replaces fills, so redraw the parts
 // that carry state with system colors.
 @media (forced-colors: active) {
+  // Both outlines are the same color here, so the focus ring moves outwards.
+  .neo-table-wrap:has(> .neo-table--sticky):focus-visible {
+    outline-offset: 3px;
+  }
+
   .neo-radio__circle::after,
   .neo-toggle__thumb {
     background: CanvasText;
