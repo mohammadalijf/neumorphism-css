@@ -1,4 +1,4 @@
-// Demo page only. The library itself needs no JavaScript.
+// The theme and color switcher of the demo page. No component needs this file.
 (function () {
   'use strict';
 
@@ -79,12 +79,4 @@
 
   systemDark.addEventListener('change', render);
   render();
-
-  // Fill each slider's groove up to its knob.
-  document.addEventListener('input', ({ target }) => {
-    if (target.matches('.neo-slider')) target.style.setProperty('--neo-value', target.value);
-  });
-
-  // Indeterminate can only be set from script.
-  for (const box of document.querySelectorAll('[data-indeterminate]')) box.indeterminate = true;
 })();
