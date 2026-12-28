@@ -19,7 +19,7 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **17 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, sheets, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
-- **Lightweight**: ~60KB total (uncompressed)
+- **Lightweight**: ~65KB total (uncompressed)
 
 ## Installation
 
@@ -212,8 +212,12 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
 17. **Sheets** (`sheet.scss`)
     - Panel that docks to an edge, for editing or reviewing without leaving the page
     - Variants: side (from the right), bottom (phones)
-    - Works with `<dialog>` or `[popover]` elements
-    - The modal way needs the `command`/`commandfor` invoker attributes (Chrome 135+, Firefox 144+, Safari 26.2+); the popover way needs only `popovertarget` (Chrome 114+, Firefox 125+, Safari 17+), and a popover does not block the page behind it as a modal dialog does
+    - The body scrolls, the header and footer stay. These parts also work in a panel of your own
+    - As a `<dialog>`, opened with `command="show-modal"`: blocks the page behind it. Chrome 135+, Firefox 144+, Safari 26.2+
+    - As an element with `popover`, opened with `popovertarget`: does **not** block the page behind it. Chrome 114+, Firefox 125+, Safari 17+
+    - Slides in and out. Firefox and Safari close it at once, without the slide
+    - Give it a name with `aria-labelledby`, and a popover also `role="dialog"`
+    - To clear the home indicator on phones, the page needs `viewport-fit=cover` in its viewport meta tag
 
 ## Accessibility
 

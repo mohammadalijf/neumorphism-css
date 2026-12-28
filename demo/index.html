@@ -1126,36 +1126,76 @@ slider.oninput = () =&gt; slider.style.setProperty('--neo-value', slider.value)<
       <header><h2>Sheet</h2><p>A panel that docks to an edge, for editing or reviewing without leaving the page. The dialog is modal; the popover is not, so the page behind it stays usable.</p></header>
       <div class="stack">
         <div class="cluster">
-          <button class="neo-btn" command="show-modal" commandfor="sheet-demo">Open as dialog</button>
-          <button class="neo-btn" popovertarget="sheet-pop">Open as popover</button>
+          <button class="neo-btn" command="show-modal" commandfor="sheet-demo">Dialog, side</button>
+          <button class="neo-btn" command="show-modal" commandfor="sheet-bottom">Dialog, bottom</button>
+          <button class="neo-btn" popovertarget="sheet-pop">Popover, side</button>
         </div>
-        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;dialog class="neo-sheet neo-sheet--side" id="sheet-demo"&gt;
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;!-- Modal. Use neo-sheet--bottom to dock it to the bottom --&gt;
+&lt;button class="neo-btn" command="show-modal" commandfor="edit"&gt;Edit&lt;/button&gt;
+
+&lt;dialog class="neo-sheet neo-sheet--side" id="edit" aria-labelledby="edit-title"&gt;
   &lt;header class="neo-sheet__header"&gt;
-    &lt;h2 class="neo-sheet__title"&gt;Edit&lt;/h2&gt;
-    &lt;form method="dialog"&gt;&lt;button type="submit"&gt;×&lt;/button&gt;&lt;/form&gt;
+    &lt;h2 class="neo-sheet__title" id="edit-title"&gt;Edit&lt;/h2&gt;
+    &lt;form method="dialog"&gt;&lt;button class="neo-btn" aria-label="Close"&gt;×&lt;/button&gt;&lt;/form&gt;
+  &lt;/header&gt;
+  &lt;!-- tabindex, role and label: only when it holds long text and no controls --&gt;
+  &lt;div class="neo-sheet__body" tabindex="0" role="region" aria-labelledby="edit-title"&gt;…&lt;/div&gt;
+  &lt;footer class="neo-sheet__footer"&gt;
+    &lt;form method="dialog"&gt;&lt;button class="neo-btn neo-btn--primary"&gt;Done&lt;/button&gt;&lt;/form&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+
+&lt;!-- Not modal, and works in older browsers --&gt;
+&lt;button class="neo-btn" popovertarget="review"&gt;Review&lt;/button&gt;
+
+&lt;div class="neo-sheet neo-sheet--side" id="review" popover role="dialog" aria-labelledby="review-title"&gt;
+  &lt;header class="neo-sheet__header"&gt;
+    &lt;h2 class="neo-sheet__title" id="review-title"&gt;Review&lt;/h2&gt;
+    &lt;button class="neo-btn" popovertarget="review" popovertargetaction="hide" aria-label="Close"&gt;×&lt;/button&gt;
   &lt;/header&gt;
   &lt;div class="neo-sheet__body"&gt;…&lt;/div&gt;
   &lt;footer class="neo-sheet__footer"&gt;
-    &lt;form method="dialog" class="cluster"&gt;
-      &lt;button class="neo-btn"&gt;Cancel&lt;/button&gt;
-      &lt;button class="neo-btn neo-btn--primary"&gt;Save&lt;/button&gt;
-    &lt;/form&gt;
+    &lt;button class="neo-btn neo-btn--primary" popovertarget="review" popovertargetaction="hide"&gt;Done&lt;/button&gt;
   &lt;/footer&gt;
-&lt;/dialog&gt;</code></pre></details>
+&lt;/div&gt;</code></pre></details>
       </div>
 
-      <dialog class="neo-sheet neo-sheet--side" id="sheet-demo">
+      <dialog class="neo-sheet neo-sheet--side" id="sheet-demo" aria-labelledby="sheet-demo-title">
         <header class="neo-sheet__header">
-          <h2 class="neo-sheet__title">Edit</h2>
+          <h2 class="neo-sheet__title" id="sheet-demo-title">Studio rules</h2>
           <form method="dialog"><button class="neo-btn" aria-label="Close">×</button></form>
         </header>
-        <div class="neo-sheet__body">
-          <p>The body is the only scrolling part; the header and footer stay in place.</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-          <p>Curabitur pretium tincidunt lacus, nulla vivamus gravida id curabitur amet eros elementum curabitur.</p>
+        <div class="neo-sheet__body stack" tabindex="0" role="region" aria-labelledby="sheet-demo-title">
+          <p>The studio is shared, so leave it the way you would like to find it. These rules apply to every booking, however short.</p>
+          <p>Arrive on time. Your booking starts and ends at the times shown, including setting up and packing away.</p>
+          <p>Wipe down tables, wheels and tools with a damp sponge. Dry clay dust is bad for everyone, so never sweep it.</p>
+          <p>Put clay scraps in the reclaim bin, sorted by color. Plaster never goes in there: a single chip can ruin a batch.</p>
+          <p>Sign the bottom of every piece before it dries. Unsigned work is recycled at the end of the month.</p>
+          <p>Leave at least a finger of bare clay at the foot of glazed work. Pieces that stick to a shelf are charged for the shelf.</p>
+          <p>Only trained members load and fire the kilns. If a kiln is running, keep the area around it clear and the lid closed.</p>
+          <p>Glazes are mixed in the back room. Wear a mask when handling powders, and label every bucket with its name and date.</p>
+          <p>Finished pieces wait on the collection shelf for four weeks. After that we give them to the yearly charity sale.</p>
+          <p>Guests are welcome in the afternoon. They need closed shoes, and you are responsible for what they use.</p>
+          <p>Food stays in the kitchen. Drinks are fine in the studio as long as the cup has a lid.</p>
+          <p>Something broken? Tell us the same day. Nobody is charged for an honest accident, and the next person needs to know.</p>
+          <p>Cancel at least a day ahead and the booking is free. Later than that, we keep half of the price.</p>
+        </div>
+        <footer class="neo-sheet__footer">
+          <form method="dialog" class="cluster">
+            <button class="neo-btn">Cancel</button>
+            <button class="neo-btn neo-btn--primary">Accept</button>
+          </form>
+        </footer>
+      </dialog>
+
+      <dialog class="neo-sheet neo-sheet--bottom" id="sheet-bottom" aria-labelledby="sheet-bottom-title">
+        <header class="neo-sheet__header">
+          <h2 class="neo-sheet__title" id="sheet-bottom-title">Edit booking</h2>
+          <form method="dialog"><button class="neo-btn" aria-label="Close">×</button></form>
+        </header>
+        <div class="neo-sheet__body stack">
+          <label class="field">Name <input class="neo-input" value="Wheel for two"></label>
+          <label class="field">Notes <textarea class="neo-textarea" rows="4">Bringing our own clay.</textarea></label>
         </div>
         <footer class="neo-sheet__footer">
           <form method="dialog" class="cluster">
@@ -1165,19 +1205,17 @@ slider.oninput = () =&gt; slider.style.setProperty('--neo-value', slider.value)<
         </footer>
       </dialog>
 
-      <div class="neo-sheet neo-sheet--side" popover="auto" id="sheet-pop">
+      <div class="neo-sheet neo-sheet--side" id="sheet-pop" popover role="dialog" aria-labelledby="sheet-pop-title">
         <header class="neo-sheet__header">
-          <h2 class="neo-sheet__title">Review</h2>
-          <button class="neo-btn" commandfor="sheet-pop" command="hide-popover" aria-label="Close">×</button>
+          <h2 class="neo-sheet__title" id="sheet-pop-title">Your booking</h2>
+          <button class="neo-btn" popovertarget="sheet-pop" popovertargetaction="hide" aria-label="Close">×</button>
         </header>
-        <div class="neo-sheet__body">
-          <p>The same styles on a plain element with the popover attribute. Nothing here blocks the page.</p>
-          <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
-          <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <div class="neo-sheet__body stack">
+          <p>Two wheels, Saturday from ten to twelve.</p>
+          <p>The page behind this sheet still scrolls and responds. Clicking it closes the sheet, and so does Escape.</p>
         </div>
         <footer class="neo-sheet__footer">
-          <button class="neo-btn" commandfor="sheet-pop" command="hide-popover">Cancel</button>
-          <button class="neo-btn neo-btn--primary" commandfor="sheet-pop" command="hide-popover">Save</button>
+          <button class="neo-btn neo-btn--primary" popovertarget="sheet-pop" popovertargetaction="hide">Done</button>
         </footer>
       </div>
     </section>

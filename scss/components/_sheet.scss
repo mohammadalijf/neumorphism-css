@@ -10,14 +10,21 @@
 // The parts below are independent of the top layer: header, title, body and
 // footer work in a plain panel another app draws, too.
 //
-//   <dialog class="neo-sheet neo-sheet--side">
+//   <button command="show-modal" commandfor="edit">Edit</button>
+//   <dialog class="neo-sheet neo-sheet--side" id="edit" aria-labelledby="edit-title">
 //     <header class="neo-sheet__header">
-//       <h2 class="neo-sheet__title">Edit</h2>
-//       <form method="dialog"><button type="submit">×</button></form>
+//       <h2 class="neo-sheet__title" id="edit-title">Edit</h2>
+//       <form method="dialog"><button aria-label="Close">×</button></form>
 //     </header>
 //     <div class="neo-sheet__body">…</div>
 //     <footer class="neo-sheet__footer">…</footer>
 //   </dialog>
+//
+//   <button popovertarget="review">Review</button>
+//   <div class="neo-sheet neo-sheet--side" id="review" popover role="dialog"
+//     aria-labelledby="review-title">
+//     … <button popovertarget="review" popovertargetaction="hide">Close</button>
+//   </div>
 //
 // Docking is a private token pair, --_x and --_y, so the panel's travel is
 // data, not a hardcoded rectangle. Variants: side (from the right), bottom
@@ -61,6 +68,12 @@
     scrollbar-width: thin;
     scrollbar-color: var(--neo-shadow-dark) transparent;
     scrollbar-gutter: stable;
+
+    // Inside the edge, where the panel can't clip it.
+    &:focus-visible {
+      @include neo-focus-ring;
+      outline-offset: -2px;
+    }
   }
 
   &__header {
@@ -117,15 +130,6 @@
   }
 
   // --------------------------------------------------------------------------
-  // Motion
-  // --------------------------------------------------------------------------
-
-  @media (prefers-reduced-motion: reduce) {
-    // Reduced motion: the panel fades without traveling.
-    transition-duration: 0.1s;
-  }
-
-  // --------------------------------------------------------------------------
   // Focus
   // --------------------------------------------------------------------------
 
@@ -134,6 +138,13 @@
   &:focus-visible {
     @include neo-focus-ring;
   }
+}
+
+// The display above overrides the browser's own hiding of a closed dialog or
+// popover, so put it back. Not visibility: Safari then opens a dialog without
+// moving focus into it. :is() skips :popover-open where it isn't known.
+:where(dialog, [popover]).neo-sheet:not(:is([open], :popover-open)) {
+  display: none;
 }
 
 // --------------------------------------------------------------------------
@@ -162,6 +173,13 @@ dialog.neo-sheet[open]::backdrop {
   }
 }
 
+// The library-wide reduced motion rule doesn't reach backdrops.
+@media (prefers-reduced-motion: reduce) {
+  dialog.neo-sheet::backdrop {
+    transition: none;
+  }
+}
+
 // --------------------------------------------------------------------------
 // Docking variants
 // --------------------------------------------------------------------------
@@ -175,9 +193,8 @@ dialog.neo-sheet[open]::backdrop {
   position: fixed;
   z-index: 20;
 
-  // The sheet must not animate while it is closed: it is simply not there.
-  // Where the browser supports discrete transitions, the panel slides back
-  // out; elsewhere it disappears, which is the honest fallback.
+  // Leaving, the sheet slides back out where the browser can hold off
+  // display: none until the end. Elsewhere it closes at once.
   opacity: 0;
   transform: translate(var(--_x, 0), var(--_y, 0));
   transition-property: opacity, transform, display, overlay;
@@ -185,13 +202,10 @@ dialog.neo-sheet[open]::backdrop {
   transition-timing-function: var(--neo-easing);
   transition-behavior: allow-discrete;
 
-  // The sheet is the whole panel, so it gets the library's largest relief:
-  // the panel floats above the page it covers.
+  // A plain shadow: the clay highlight would glow on the page underneath.
   box-shadow:
-    calc(var(--neo-elevation) * -1) calc(var(--neo-elevation) * -1)
-      calc(var(--neo-blur) * 1.4) var(--neo-shadow-light),
-    var(--neo-elevation) var(--neo-elevation) calc(var(--neo-blur) * 1.4)
-      var(--neo-shadow-dark);
+    0 0 40px color-mix(in oklab, #000 32%, transparent),
+    inset 1px 1px 1px var(--neo-edge);
 }
 
 // Docked to the right edge: the desktop shape, spanning the full height.
@@ -247,19 +261,16 @@ dialog.neo-sheet[open]::backdrop {
 // Open state
 // --------------------------------------------------------------------------
 //
-// <dialog> uses [open]; [popover] uses :popover-open. Both selectors are
-// needed because the same styles work on either element.
+// <dialog> uses [open]; [popover] uses :popover-open. :is() skips a selector
+// the browser doesn't know, where a plain list would drop the whole rule.
 
-.neo-sheet--side[open],
-.neo-sheet--side:popover-open,
-.neo-sheet--bottom[open],
-.neo-sheet--bottom:popover-open {
+:is(.neo-sheet--side, .neo-sheet--bottom):is([open], :popover-open) {
   opacity: 1;
   transform: translate(0, 0);
 
   // Entering: the panel slides in from its dock.
   @starting-style {
-    transform: translate(var(--_x), var(--_y));
     opacity: 0;
+    transform: translate(var(--_x), var(--_y));
   }
 }
