@@ -1,6 +1,6 @@
 # Neumorphism CSS
 
-A pure-CSS, token-driven neumorphic design system. 15 components, no JavaScript required.
+A pure-CSS, token-driven neumorphic design system. 16 components, no JavaScript required.
 
 **[See the live demo](https://mohammadalijf.github.io/neumorphism-css/)**
 
@@ -16,10 +16,10 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **Pure CSS**: No JavaScript required for any component
 - **Token-driven theming**: Every visual property derives from custom properties
 - **Built-in dark mode**: `[data-theme='dark']` preset included
-- **15 components**: Buttons, inputs, selects, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, and more
+- **16 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
-- **Lightweight**: ~50KB total (uncompressed)
+- **Lightweight**: ~60KB total (uncompressed)
 
 ## Installation
 
@@ -148,41 +148,52 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
    - Styled option list in Chrome/Edge 135+ and Safari 27+; other browsers and touch devices use the system list
    - Sizes: small, base, large
 
-5. **Checkboxes** (`checkbox.scss`)
+5. **Pickers** (`picker.scss`)
+   - Searchable: `neo-picker` around an `<input list>`; the browser filters while you type
+   - Styled: a `<details>` with a list of radio inputs, group headings, a second line per option and a "nothing found" row
+   - Sizes: small, base, large
+   - The closed field shows the choice in Chrome/Edge 131+, Firefox 143+ and Safari 18.4+; older browsers show it only in the open list
+   - The list also works without the `<details>`, with states from `aria-selected`, `aria-disabled` and `data-active`
+   - Limits:
+     - The dropdown of a `<datalist>` is drawn by the browser. CSS can't restyle it
+     - CSS can't filter the styled list by typed text. An app that wants search and styling together brings its own code
+     - A `<details>` doesn't close by itself after a choice, a press outside or Escape. Press the field again
+
+6. **Checkboxes** (`checkbox.scss`)
    - Custom state (checked, unchecked, indeterminate)
    - Support for group selection
 
-6. **Radio Buttons** (`radio.scss`)
+7. **Radio Buttons** (`radio.scss`)
    - Group selection
    - Custom radio buttons
 
-7. **Toggle Switches** (`toggle.scss`)
+8. **Toggle Switches** (`toggle.scss`)
    - Smooth slide toggle
    - Can be used with forms or labels
 
-8. **Range Sliders** (`slider.scss`)
+9. **Range Sliders** (`slider.scss`)
    - Custom track and thumb
    - Support for disabled state
    - Optional `--neo-value` (0-100) fills the track up to the knob
 
-9. **Cards** (`card.scss`)
-   - Header, body, footer sections
-   - Optional badge
+10. **Cards** (`card.scss`)
+    - Header, body, footer sections
+    - Optional badge
 
-10. **Badges** (`badge.scss`)
+11. **Badges** (`badge.scss`)
     - Variants: default, primary, success, warning, danger
     - Sizes: small, base, large
 
-11. **Alerts** (`alert.scss`)
+12. **Alerts** (`alert.scss`)
     - Variants: primary, success, warning, danger
     - Title and message
 
-12. **Tabs** (`tabs.scss`)
+13. **Tabs** (`tabs.scss`)
     - Up to 8 panels; markup in the demo
     - Pill style or underline style
     - Driven by radio inputs inside the tab labels (pure CSS)
 
-13. **Tables** (`table.scss`)
+14. **Tables** (`table.scss`)
     - Flat rows in one raised container that scrolls sideways when narrow
     - Sizes: small, base
     - Optional sticky header, group headings, empty state, numeric columns
@@ -190,11 +201,11 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
     - Sort arrows from `aria-sort`; the sorting itself is up to your server
     - `neo-table--stack` turns rows into two-line entries on phones
 
-14. **Tooltips** (`tooltip.scss`)
+15. **Tooltips** (`tooltip.scss`)
     - Hover/focus tooltip
     - Can be positioned on top, bottom, left, right
 
-15. **Progress Bars** (`progress.scss`)
+16. **Progress Bars** (`progress.scss`)
     - Native `<progress>`
     - Animated when it has no `value`
 
