@@ -1,0 +1,276 @@
+// ==========================================================================
+// Sheet — a panel that docks to an edge, for editing or reviewing something
+// without leaving the page
+//
+// No JavaScript: <button command="show-modal" commandfor="…"> opens a
+// <dialog>; <form method="dialog"> or Escape closes it. The same styles work
+// on an element with the popover attribute, opened by <button
+// popovertarget="…">, where the browser's own dismiss rules apply.
+//
+// The parts below are independent of the top layer: header, title, body and
+// footer work in a plain panel another app draws, too.
+//
+//   <button command="show-modal" commandfor="edit">Edit</button>
+//   <dialog class="neo-sheet neo-sheet--side" id="edit" aria-labelledby="edit-title">
+//     <header class="neo-sheet__header">
+//       <h2 class="neo-sheet__title" id="edit-title">Edit</h2>
+//       <form method="dialog"><button aria-label="Close">×</button></form>
+//     </header>
+//     <div class="neo-sheet__body">…</div>
+//     <footer class="neo-sheet__footer">…</footer>
+//   </dialog>
+//
+//   <button popovertarget="review">Review</button>
+//   <div class="neo-sheet neo-sheet--side" id="review" popover role="dialog"
+//     aria-labelledby="review-title">
+//     … <button popovertarget="review" popovertargetaction="hide">Close</button>
+//   </div>
+//
+// Docking is a private token pair, --_x and --_y, so the panel's travel is
+// data, not a hardcoded rectangle. Variants: side (from the right), bottom
+// (phones).
+// ==========================================================================
+
+@use '../mixins' as *;
+
+// The panel is a flex column whose body is the only scrolling part, so the
+// header and footer stay in place while the content scrolls. An un-docked
+// sheet (no variant) simply sits in the page, like any other panel.
+.neo-sheet {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--neo-text);
+  overscroll-behavior: contain;
+
+  // A sheet is a panel, so it wears the family's corner. The docked variants
+  // square the corners that hug the screen edge, so the radius lives here and
+  // each variant subtracts the corners it doesn't need.
+  border-radius: var(--neo-radius);
+
+  @include neo-clay;
+
+  // --------------------------------------------------------------------------
+  // Parts
+  // --------------------------------------------------------------------------
+
+  // The body is the only scrolling part. overscroll-behavior: contain keeps
+  // the gesture inside the panel instead of scrolling the page behind it.
+  &__body {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--neo-spacing) calc(var(--neo-spacing) * 1.25);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neo-shadow-dark) transparent;
+    scrollbar-gutter: stable;
+
+    // Inside the edge, where the panel can't clip it.
+    &:focus-visible {
+      @include neo-focus-ring;
+      outline-offset: -2px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--neo-spacing);
+    padding: calc(var(--neo-spacing) * 1.25)
+      calc(var(--neo-spacing) * 1.25) var(--neo-spacing);
+    border-bottom: 1px solid var(--neo-border);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  &__footer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--neo-spacing);
+    padding: var(--neo-spacing)
+      calc(var(--neo-spacing) * 1.25)
+      calc(var(--neo-spacing) * 1.25 + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--neo-border);
+  }
+
+  // --------------------------------------------------------------------------
+  // Contrast and forced colors
+  // --------------------------------------------------------------------------
+
+  @media (prefers-contrast: more) {
+    border: 2px solid var(--neo-text);
+
+    .neo-sheet__header,
+    .neo-sheet__footer {
+      border-color: var(--neo-text);
+    }
+  }
+
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+
+    .neo-sheet__header,
+    .neo-sheet__footer {
+      border-color: CanvasText;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Focus
+  // --------------------------------------------------------------------------
+
+  // The sheet is a floating panel, so its focus ring must be visible against
+  // the page it covers.
+  &:focus-visible {
+    @include neo-focus-ring;
+  }
+}
+
+// The display above overrides the browser's own hiding of a closed dialog or
+// popover, so put it back. Not visibility: Safari then opens a dialog without
+// moving focus into it. :is() skips :popover-open where it isn't known.
+:where(dialog, [popover]).neo-sheet:not(:is([open], :popover-open)) {
+  display: none;
+}
+
+// --------------------------------------------------------------------------
+// Backdrop — the modal cue
+// --------------------------------------------------------------------------
+//
+// The dimmed backdrop is what tells the eye the page behind is blocked, so
+// it is written against the tag: only <dialog> owns this cue. A [popover]
+// element leaves the page behind live, so it gets no dim — in any engine.
+// WebKit draws ::backdrop on any top-layer element, so an unscoped selector
+// would hand the modal's cue to the non-modal route in Safari alone.
+
+dialog.neo-sheet::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: var(--neo-duration);
+  transition-timing-function: var(--neo-easing);
+  transition-behavior: allow-discrete;
+}
+
+dialog.neo-sheet[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+
+  @starting-style {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+// The library-wide reduced motion rule doesn't reach backdrops.
+@media (prefers-reduced-motion: reduce) {
+  dialog.neo-sheet::backdrop {
+    transition: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Docking variants
+// --------------------------------------------------------------------------
+//
+// A docked sheet lives above the page and slides in from its edge. The base
+// class stays un-positioned so the parts can be reused in a plain panel; the
+// dock and the show/hide travel belong to the variant.
+
+.neo-sheet--side,
+.neo-sheet--bottom {
+  position: fixed;
+  z-index: 20;
+
+  // Leaving, the sheet slides back out where the browser can hold off
+  // display: none until the end. Elsewhere it closes at once.
+  opacity: 0;
+  transform: translate(var(--_x, 0), var(--_y, 0));
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--neo-duration);
+  transition-timing-function: var(--neo-easing);
+  transition-behavior: allow-discrete;
+
+  // A plain shadow: the clay highlight would glow on the page underneath.
+  box-shadow:
+    0 0 40px color-mix(in oklab, #000 32%, transparent),
+    inset 1px 1px 1px var(--neo-edge);
+}
+
+// Docked to the right edge: the desktop shape, spanning the full height.
+// The UA leaves a 38px gutter around default dialogs; a docked sheet hugs
+// the edge instead, so the gutter is lifted here.
+.neo-sheet--side {
+  --_x: 100%;
+  --_y: 0;
+
+  inset: 0 0 0 auto;
+  inline-size: min(24rem, 100%);
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+
+  // The corners on the screen edge stay square; the free ones carry the
+  // radius, so the panel reads as docked to the wall rather than floating.
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+// Docked to the bottom edge, the phone shape, capped so it never grows past
+// the viewport.
+.neo-sheet--bottom {
+  --_x: 0;
+  --_y: 100%;
+
+  inset: auto 0 0 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: min(85%, 40rem);
+
+  // Same rule as the side dock: the corners on the screen edge stay square.
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+
+  // A bottom sheet can be very tall, so its header and footer must stay
+  // reachable while the body scrolls.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 0.375rem;
+    // The gloss strip follows the panel's top corner arc exactly, so it never
+    // pokes past the rounded outline it sits on.
+    border-radius: var(--neo-radius) var(--neo-radius) 0 0;
+    background: var(--neo-gloss);
+  }
+}
+
+// --------------------------------------------------------------------------
+// Open state
+// --------------------------------------------------------------------------
+//
+// <dialog> uses [open]; [popover] uses :popover-open. :is() skips a selector
+// the browser doesn't know, where a plain list would drop the whole rule.
+
+:is(.neo-sheet--side, .neo-sheet--bottom):is([open], :popover-open) {
+  opacity: 1;
+  transform: translate(0, 0);
+
+  // Entering: the panel slides in from its dock.
+  @starting-style {
+    opacity: 0;
+    transform: translate(var(--_x), var(--_y));
+  }
+}

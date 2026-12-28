@@ -1,6 +1,6 @@
 # Neumorphism CSS
 
-A pure-CSS, token-driven neumorphic design system. 16 components, no JavaScript required.
+A pure-CSS, token-driven neumorphic design system. 17 components, no JavaScript required.
 
 **[See the live demo](https://mohammadalijf.github.io/neumorphism-css/)**
 
@@ -16,10 +16,10 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **Pure CSS**: No JavaScript required for any component
 - **Token-driven theming**: Every visual property derives from custom properties
 - **Built-in dark mode**: `[data-theme='dark']` preset included
-- **16 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, and more
+- **17 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, sheets, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
-- **Lightweight**: ~60KB total (uncompressed)
+- **Lightweight**: ~65KB total (uncompressed)
 
 ## Installation
 
@@ -208,6 +208,16 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
 16. **Progress Bars** (`progress.scss`)
     - Native `<progress>`
     - Animated when it has no `value`
+
+17. **Sheets** (`sheet.scss`)
+    - Panel that docks to an edge, for editing or reviewing without leaving the page
+    - Variants: side (from the right), bottom (phones)
+    - The body scrolls, the header and footer stay. These parts also work in a panel of your own
+    - As a `<dialog>`, opened with `command="show-modal"`: blocks the page behind it. Chrome 135+, Firefox 144+, Safari 26.2+
+    - As an element with `popover`, opened with `popovertarget`: does **not** block the page behind it. Chrome 114+, Firefox 125+, Safari 17+
+    - Slides in and out. Firefox and Safari close it at once, without the slide
+    - Give it a name with `aria-labelledby`, and a popover also `role="dialog"`
+    - To clear the home indicator on phones, the page needs `viewport-fit=cover` in its viewport meta tag
 
 ## Accessibility
 
