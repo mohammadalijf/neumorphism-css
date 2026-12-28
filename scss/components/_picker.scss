@@ -60,10 +60,12 @@
 
 input.neo-picker__field {
   position: relative;
-  background-image: $chevron;
+  background-image: chevron();
   background-repeat: no-repeat;
-  background-position: right 0.875rem center;
-  background-size: 1.25rem;
+  background-position: $chevron-position;
+  background-size: $chevron-size;
+
+  @include neo-forced-chevron(Field, FieldText);
 
   // The browser's own arrow opens the list, so it stays, unseen, on top of
   // ours. Firefox has none.
@@ -118,13 +120,10 @@ input.neo-picker__field {
   }
 
   &::after {
-    content: '';
+    @include neo-chevron;
+
     position: absolute;
     right: 0.875rem;
-    width: 1.25rem;
-    height: 1.25rem;
-    background: $chevron center / contain no-repeat;
-    transition: rotate var(--neo-duration) var(--neo-easing);
   }
 
   [open] > & {

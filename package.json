@@ -1,6 +1,6 @@
 {
   "name": "neumorphism-css",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "description": "Build-only harness for the neumorphism CSS library. The distributed artifact is the compiled neumorphism.css at the repo root.",
