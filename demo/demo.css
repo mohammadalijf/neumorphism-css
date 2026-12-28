@@ -219,15 +219,15 @@ main {
 .trio:has(.neo-card) { align-items: stretch; }
 
 .field { display: grid; gap: 0.5rem; font-size: 0.9375rem; font-weight: 700; }
-.field :is(input, select, textarea) { font-weight: 500; }
+.field :is(input, select, textarea, summary) { font-weight: 500; }
 .error { color: color-mix(in oklab, var(--neo-danger) 62%, var(--neo-text)); font-size: 0.875rem; }
 
 .choices { display: grid; justify-items: start; margin: 0; padding: 0; border: 0; }
 .choices legend { margin-bottom: 0.25rem; padding: 0; font-size: 0.9375rem; font-weight: 700; }
 
-details { font-size: 0.875rem; }
+details:not([class]) { font-size: 0.875rem; }
 
-summary {
+summary:not([class]) {
   width: fit-content;
   padding: 0.25rem 0.5rem 0.25rem 0;
   border-radius: 0.5rem;
@@ -236,8 +236,8 @@ summary {
   cursor: pointer;
 }
 
-summary:hover { color: var(--neo-text); }
-summary:focus-visible, pre:focus-visible { outline: 2px solid var(--neo-focus); outline-offset: 2px; }
+summary:not([class]):hover { color: var(--neo-text); }
+summary:not([class]):focus-visible, pre:focus-visible { outline: 2px solid var(--neo-focus); outline-offset: 2px; }
 
 pre {
   margin: 0.75rem 0 0;
