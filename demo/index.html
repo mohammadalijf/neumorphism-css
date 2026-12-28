@@ -62,7 +62,7 @@
     <header class="hero">
       <div>
         <h1>Neumorphism CSS</h1>
-        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 14 components, and a whole theme from a single background color.</p>
+        <p class="lede">Soft, sculpted controls in plain CSS. One stylesheet, 15 components, and a whole theme from a single background color.</p>
         <div class="cluster">
           <a class="neo-btn neo-btn--primary neo-btn--lg" href="#buttons">See the components</a>
           <a class="neo-btn neo-btn--lg" href="https://github.com/mohammadalijf/neumorphism-css">View on GitHub</a>
@@ -371,6 +371,66 @@ slider.oninput = () =&gt; slider.style.setProperty('--neo-value', slider.value)<
         <details><summary>HTML</summary><pre tabindex="0"><code>&lt;span class="neo-tooltip neo-tooltip--right" data-tooltip="To the right"&gt;
   &lt;button class="neo-btn" aria-description="To the right"&gt;Right&lt;/button&gt;
 &lt;/span&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="spec" id="sheet">
+      <header><h2>Sheet</h2><p>A panel that docks to an edge, for editing or reviewing without leaving the page. The dialog is modal; the popover is not, so the page behind it stays usable.</p></header>
+      <div class="stack">
+        <div class="cluster">
+          <button class="neo-btn" command="show-modal" commandfor="sheet-demo">Open as dialog</button>
+          <button class="neo-btn" popovertarget="sheet-pop">Open as popover</button>
+        </div>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;dialog class="neo-sheet neo-sheet--side" id="sheet-demo"&gt;
+  &lt;header class="neo-sheet__header"&gt;
+    &lt;h2 class="neo-sheet__title"&gt;Edit&lt;/h2&gt;
+    &lt;form method="dialog"&gt;&lt;button type="submit"&gt;×&lt;/button&gt;&lt;/form&gt;
+  &lt;/header&gt;
+  &lt;div class="neo-sheet__body"&gt;…&lt;/div&gt;
+  &lt;footer class="neo-sheet__footer"&gt;
+    &lt;form method="dialog" class="cluster"&gt;
+      &lt;button class="neo-btn"&gt;Cancel&lt;/button&gt;
+      &lt;button class="neo-btn neo-btn--primary"&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></details>
+      </div>
+
+      <dialog class="neo-sheet neo-sheet--side" id="sheet-demo">
+        <header class="neo-sheet__header">
+          <h2 class="neo-sheet__title">Edit</h2>
+          <form method="dialog"><button class="neo-btn" aria-label="Close">×</button></form>
+        </header>
+        <div class="neo-sheet__body">
+          <p>The body is the only scrolling part; the header and footer stay in place.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Curabitur pretium tincidunt lacus, nulla vivamus gravida id curabitur amet eros elementum curabitur.</p>
+        </div>
+        <footer class="neo-sheet__footer">
+          <form method="dialog" class="cluster">
+            <button class="neo-btn">Cancel</button>
+            <button class="neo-btn neo-btn--primary">Save</button>
+          </form>
+        </footer>
+      </dialog>
+
+      <div class="neo-sheet neo-sheet--side" popover="auto" id="sheet-pop">
+        <header class="neo-sheet__header">
+          <h2 class="neo-sheet__title">Review</h2>
+          <button class="neo-btn" commandfor="sheet-pop" command="hide-popover" aria-label="Close">×</button>
+        </header>
+        <div class="neo-sheet__body">
+          <p>The same styles on a plain element with the popover attribute. Nothing here blocks the page.</p>
+          <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+          <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <footer class="neo-sheet__footer">
+          <button class="neo-btn" commandfor="sheet-pop" command="hide-popover">Cancel</button>
+          <button class="neo-btn neo-btn--primary" commandfor="sheet-pop" command="hide-popover">Save</button>
+        </footer>
       </div>
     </section>
   </main>

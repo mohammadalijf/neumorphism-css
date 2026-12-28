@@ -1,6 +1,6 @@
 # Neumorphism CSS
 
-A pure-CSS, token-driven neumorphic design system. 14 components, no JavaScript required.
+A pure-CSS, token-driven neumorphic design system. 15 components, no JavaScript required.
 
 **[See the live demo](https://mohammadalijf.github.io/neumorphism-css/)**
 
@@ -16,7 +16,7 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **Pure CSS**: No JavaScript required for any component
 - **Token-driven theming**: Every visual property derives from custom properties
 - **Built-in dark mode**: `[data-theme='dark']` preset included
-- **14 components**: Buttons, inputs, selects, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tooltips, progress, and more
+- **15 components**: Buttons, inputs, selects, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tooltips, progress, sheets, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
 - **Lightweight**: ~44KB total (uncompressed)
@@ -189,6 +189,12 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
 14. **Progress Bars** (`progress.scss`)
     - Native `<progress>`
     - Animated when it has no `value`
+
+15. **Sheets** (`sheet.scss`)
+    - Panel that docks to an edge, for editing or reviewing without leaving the page
+    - Variants: side (from the right), bottom (phones)
+    - Works with `<dialog>` or `[popover]` elements
+    - The modal way needs the `command`/`commandfor` invoker attributes (Chrome 135+, Firefox 144+, Safari 26.2+); the popover way needs only `popovertarget` (Chrome 114+, Firefox 125+, Safari 17+), and a popover does not block the page behind it as a modal dialog does
 
 ## Accessibility
 
