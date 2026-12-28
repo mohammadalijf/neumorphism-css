@@ -1,6 +1,6 @@
 # Neumorphism CSS
 
-A pure-CSS, token-driven neumorphic design system. 14 components, no JavaScript required.
+A pure-CSS, token-driven neumorphic design system. 15 components, no JavaScript required.
 
 **[See the live demo](https://mohammadalijf.github.io/neumorphism-css/)**
 
@@ -16,10 +16,10 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **Pure CSS**: No JavaScript required for any component
 - **Token-driven theming**: Every visual property derives from custom properties
 - **Built-in dark mode**: `[data-theme='dark']` preset included
-- **14 components**: Buttons, inputs, selects, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tooltips, progress, and more
+- **15 components**: Buttons, inputs, selects, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
-- **Lightweight**: ~44KB total (uncompressed)
+- **Lightweight**: ~50KB total (uncompressed)
 
 ## Installation
 
@@ -182,11 +182,19 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
     - Pill style or underline style
     - Driven by radio inputs inside the tab labels (pure CSS)
 
-13. **Tooltips** (`tooltip.scss`)
+13. **Tables** (`table.scss`)
+    - Flat rows in one raised container that scrolls sideways when narrow
+    - Sizes: small, base
+    - Optional sticky header, group headings, empty state, numeric columns
+    - Rows show as selected from a checked checkbox or `aria-selected="true"`
+    - Sort arrows from `aria-sort`; the sorting itself is up to your server
+    - `neo-table--stack` turns rows into two-line entries on phones
+
+14. **Tooltips** (`tooltip.scss`)
     - Hover/focus tooltip
     - Can be positioned on top, bottom, left, right
 
-14. **Progress Bars** (`progress.scss`)
+15. **Progress Bars** (`progress.scss`)
     - Native `<progress>`
     - Animated when it has no `value`
 

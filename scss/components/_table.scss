@@ -1,0 +1,333 @@
+// ==========================================================================
+// Table — a flat, dense data table in a raised clay container
+//
+// The wrapper owns the scroll and the relief. Rows stay flat, so hundreds of
+// them don't paint hundreds of shadow stacks.
+//
+// Markup:
+//   <div class="neo-table-wrap" tabindex="0" role="region" aria-labelledby="people">
+//     <table class="neo-table">
+//       <caption id="people">People</caption>
+//       <thead>
+//         <tr>
+//           <th scope="col">Select</th>
+//           <th scope="col" aria-sort="ascending"><a href="?sort=-name">Name</a></th>
+//           <th scope="col">Role</th>
+//           <th scope="col" class="neo-table__num">Hours</th>
+//         </tr>
+//       </thead>
+//       <tbody>
+//         <tr class="neo-table__group"><th scope="rowgroup" colspan="4">Design</th></tr>
+//         <tr>
+//           <td><label class="neo-checkbox">…</label></td>
+//           <th scope="row">Ada</th>
+//           <td>Designer</td>
+//           <td class="neo-table__num">32.5</td>
+//         </tr>
+//       </tbody>
+//     </table>
+//   </div>
+//
+// Empty state: <tr class="neo-table__empty"><td colspan="4">…</td></tr>
+//
+// A row is selected by a checked checkbox inside it, or by
+// aria-selected="true". Use one or the other: a row with both stays selected
+// when its checkbox is cleared.
+//
+// Variants: --sm, --sticky (header), --stack (two-line entries on phones: the
+// row header and first number on top, the other cells below, each led by its
+// data-label if it has one).
+// ==========================================================================
+
+@use '../mixins' as *;
+
+.neo-table-wrap {
+  position: relative;
+  isolation: isolate; // Keeps the sticky header's z-index in here.
+  max-width: 100%;
+  overflow: auto;
+  border-radius: var(--neo-radius);
+
+  @include neo-clay;
+  @include neo-raised(0.75);
+  @include neo-focus;
+
+  // A header can only stick inside something that scrolls. The padding keeps
+  // a focused control from hiding underneath it.
+  &:has(> .neo-table--sticky) {
+    max-height: 70vh;
+    scroll-padding-top: 3.5rem;
+  }
+}
+
+.neo-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--neo-text);
+  font-size: 1rem;
+  line-height: 1.5;
+
+  caption {
+    padding: 0.75rem 1rem;
+    color: var(--neo-text-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--neo-border);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  tbody:last-child > tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th {
+    background: var(--neo-surface);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  // Flat like the row it sits in. The border takes over from the shadow.
+  .neo-checkbox {
+    min-height: 0;
+    vertical-align: middle;
+  }
+
+  .neo-checkbox__box {
+    border-color: var(--neo-text-muted);
+  }
+
+  .neo-checkbox input ~ .neo-checkbox__box:nth-child(n) {
+    box-shadow: none;
+  }
+
+  // The arrow is a chevron made of two solid borders: a triangle needs
+  // transparent ones, which Forced Colors Mode paints.
+  th[aria-sort] > :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25em;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+    text-transform: inherit;
+    cursor: pointer;
+
+    @include neo-focus;
+    @include neo-hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    // Always there, so sorting a column doesn't change its width.
+    &::after {
+      content: '';
+      flex: none;
+      width: 0.5em;
+      height: 0.5em;
+      border: solid currentColor;
+      border-width: 0 0.16em 0.16em 0;
+      opacity: 0;
+    }
+  }
+
+  th[aria-sort='ascending'] > :is(a, button)::after {
+    transform: translateY(25%) rotate(-135deg);
+    opacity: 1;
+  }
+
+  th[aria-sort='descending'] > :is(a, button)::after {
+    transform: translateY(-25%) rotate(45deg);
+    opacity: 1;
+  }
+
+  // Arrow first, so the label stays in line with the figures.
+  .neo-table__num[aria-sort] > :is(a, button) {
+    flex-direction: row-reverse;
+  }
+
+  .neo-table__num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+}
+
+.neo-table tbody tr:not(.neo-table__group, .neo-table__empty) {
+  @include neo-transition;
+
+  @include neo-hover {
+    background: color-mix(in oklab, var(--neo-text) 5%, transparent);
+  }
+}
+
+// The bar marks selection by shape, for rows that have no checkbox.
+.neo-table tbody tr:not(.neo-table__group, .neo-table__empty):is(:has(input:checked), [aria-selected='true']) {
+  background: color-mix(in oklab, var(--neo-primary) 14%, transparent);
+
+  > :first-child {
+    box-shadow: inset 4px 0 0 var(--neo-primary);
+  }
+}
+
+.neo-table--sm {
+  font-size: 0.875rem;
+
+  th,
+  td {
+    padding: 0.375rem 0.75rem;
+  }
+}
+
+.neo-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.neo-table__group > th {
+  background: color-mix(in oklab, var(--neo-text) 6%, transparent);
+  color: var(--neo-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.neo-table .neo-table__empty > td {
+  padding: 2.5rem 1rem;
+  color: var(--neo-text-muted);
+  text-align: center;
+}
+
+// --------------------------------------------------------------------------
+// Stacked: each row becomes a two-line entry on phones
+// --------------------------------------------------------------------------
+
+@media (max-width: 40rem) {
+  .neo-table--stack {
+    &,
+    caption,
+    thead,
+    tbody {
+      display: block;
+    }
+
+    tr {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.125rem 1rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--neo-border);
+    }
+
+    tbody:last-child > tr:last-child {
+      border-bottom: 0;
+    }
+
+    // The selector matches the weight of the cell rules above.
+    tr > :is(th, td) {
+      padding: 0;
+      border: 0;
+    }
+
+    // Column headings leave the screen but stay available to screen readers.
+    // Sort controls stay visible: they must not take focus while hidden.
+    thead tr:not(:has(a, button)) {
+      padding: 0;
+      border: 0;
+    }
+
+    thead th {
+      position: static;
+    }
+
+    thead th:not(:has(a, button)) {
+      @include neo-visually-hidden;
+    }
+
+    // A full-width, zero-height item that ends the first line.
+    tbody tr:not(.neo-table__group, .neo-table__empty)::after {
+      content: '';
+      order: 2;
+      flex-basis: 100%;
+    }
+
+    tbody th[scope='row'] {
+      order: 0;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    tbody .neo-table__num {
+      order: 1;
+    }
+
+    tbody td:not(.neo-table__num),
+    tbody .neo-table__num ~ .neo-table__num {
+      order: 3;
+      color: var(--neo-text-muted);
+      font-size: 0.875rem;
+    }
+
+    tbody td[data-label]:not(.neo-table__num)::before,
+    tbody .neo-table__num ~ .neo-table__num[data-label]::before {
+      content: attr(data-label) ': ';
+    }
+
+    // The checkbox sits beside both lines. Its cell fills the row's edge, so
+    // it also carries the selection bar.
+    tr:has(> td > .neo-checkbox) {
+      padding-inline-start: 3.5rem;
+    }
+
+    tbody td:has(> .neo-checkbox) {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      display: grid;
+      place-items: center;
+      width: 3.5rem;
+      font-size: inherit;
+    }
+
+    // Without a checkbox cell the bar belongs on the row itself.
+    tbody tr[aria-selected='true']:not(:has(> td > .neo-checkbox)) {
+      box-shadow: inset 4px 0 0 var(--neo-primary);
+
+      > :first-child {
+        box-shadow: none;
+      }
+    }
+
+    .neo-table__empty > td {
+      flex: 1;
+      padding: 1.75rem 0;
+    }
+
+    .neo-table__group > th {
+      background: none;
+    }
+
+    .neo-table__group {
+      padding-block: 0.5rem;
+      background: color-mix(in oklab, var(--neo-text) 6%, transparent);
+    }
+  }
+}

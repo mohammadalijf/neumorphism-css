@@ -28,6 +28,7 @@
 @use 'components/badge';
 @use 'components/alert';
 @use 'components/tabs';
+@use 'components/table';
 @use 'components/tooltip';
 
 // --------------------------------------------------------------------------
@@ -75,8 +76,14 @@
   .neo-checkbox__box,
   .neo-radio__circle,
   .neo-toggle__track,
-  .neo-progress {
+  .neo-progress,
+  .neo-table-wrap {
     border: 1px solid var(--neo-text-muted);
+  }
+
+  // Row lines.
+  .neo-table {
+    --neo-border: var(--neo-text-muted);
   }
 }
 
@@ -102,5 +109,19 @@
 
   .neo-toggle:has(input:checked) .neo-toggle__thumb {
     background: HighlightText;
+  }
+
+  .neo-table tbody tr:not(.neo-table__group, .neo-table__empty):is(:has(input:checked), [aria-selected='true']) {
+    --neo-primary: HighlightText; // The selection bar.
+    forced-color-adjust: none;
+    background: Highlight;
+
+    > :is(td, th) {
+      color: HighlightText;
+    }
+
+    .neo-checkbox__box {
+      forced-color-adjust: auto;
+    }
   }
 }
