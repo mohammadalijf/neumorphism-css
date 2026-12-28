@@ -79,7 +79,7 @@
           <button class="neo-btn neo-btn--icon" aria-label="Add to favourites"><svg class="icon"><use href="#i-heart"/></svg></button>
         </div>
         <div>
-          <input type="range" class="neo-slider" min="0" max="100" value="38" style="--neo-value:38" aria-label="Position in track">
+          <input type="range" class="neo-slider neo-slider--fill" min="0" max="100" value="38" aria-label="Position in track">
           <div class="player__time"><span>1:24</span><span>3:41</span></div>
         </div>
         <div class="player__keys">
@@ -284,7 +284,6 @@
             <legend>Checkbox</legend>
             <label class="neo-checkbox"><input type="checkbox" checked><span class="neo-checkbox__box" aria-hidden="true"></span> Weekly summary</label>
             <label class="neo-checkbox"><input type="checkbox"><span class="neo-checkbox__box" aria-hidden="true"></span> Product news</label>
-            <label class="neo-checkbox"><input type="checkbox" data-indeterminate><span class="neo-checkbox__box" aria-hidden="true"></span> Some selected</label>
             <label class="neo-checkbox"><input type="checkbox" checked disabled><span class="neo-checkbox__box" aria-hidden="true"></span> Security notices</label>
           </fieldset>
           <fieldset class="choices">
@@ -338,19 +337,16 @@
       <div class="stack">
         <div class="pair">
           <div class="stack">
-            <label class="field">Volume <input type="range" class="neo-slider" value="64" style="--neo-value:64"></label>
-            <label class="field">Balance (locked) <input type="range" class="neo-slider" value="50" style="--neo-value:50" disabled></label>
+            <label class="field">Volume <input type="range" class="neo-slider neo-slider--fill" value="64"></label>
+            <label class="field">Balance (locked) <input type="range" class="neo-slider neo-slider--fill" value="50" disabled></label>
           </div>
           <div class="stack">
             <label class="field">Uploading, 72% <progress class="neo-progress" value="72" max="100"></progress></label>
             <label class="field">Connecting <progress class="neo-progress"></progress></label>
           </div>
         </div>
-        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;input type="range" class="neo-slider" value="64" style="--neo-value: 64"&gt;
-&lt;progress class="neo-progress" value="72" max="100"&gt;&lt;/progress&gt;
-
-&lt;!-- Optional: keep the fill in step with the knob --&gt;
-slider.oninput = () =&gt; slider.style.setProperty('--neo-value', slider.value)</code></pre></details>
+        <details><summary>HTML</summary><pre tabindex="0"><code>&lt;input type="range" class="neo-slider neo-slider--fill" value="64"&gt;
+&lt;progress class="neo-progress" value="72" max="100"&gt;&lt;/progress&gt;</code></pre></details>
       </div>
     </section>
 

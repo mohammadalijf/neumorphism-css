@@ -19,7 +19,7 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **17 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, sheets, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
-- **Lightweight**: ~65KB total (uncompressed)
+- **Lightweight**: ~66KB total (uncompressed)
 
 ## Installation
 
@@ -161,6 +161,7 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
 
 6. **Checkboxes** (`checkbox.scss`)
    - Custom state (checked, unchecked, indeterminate)
+   - HTML has no attribute for indeterminate: the look is there for apps that set it from their own code
    - Support for group selection
 
 7. **Radio Buttons** (`radio.scss`)
@@ -174,7 +175,8 @@ Each section of the [demo](https://mohammadalijf.github.io/neumorphism-css/) has
 9. **Range Sliders** (`slider.scss`)
    - Custom track and thumb
    - Support for disabled state
-   - Optional `--neo-value` (0-100) fills the track up to the knob
+   - `neo-slider--fill` fills the track up to the knob. Chrome/Edge 115+ and Safari 26+; Firefox always fills it, and older browsers leave the track empty
+   - Or set the fill yourself with `--neo-value` (0-100). It does not follow the knob
 
 10. **Cards** (`card.scss`)
     - Header, body, footer sections

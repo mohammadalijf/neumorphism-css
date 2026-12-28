@@ -1,8 +1,9 @@
 // ==========================================================================
 // Slider — a native range input as a groove with a raised knob
 //
-// Set the optional --neo-value (0-100, no unit) to fill the groove up to the
-// knob. Firefox fills it natively without that.
+// --fill fills the groove up to the knob, in CSS alone. Without it, the optional
+// --neo-value (0-100, no unit) sets the fill, and has to be kept in step with
+// the knob by the page. Firefox fills the groove natively either way.
 //
 // WebKit and Gecko pseudo-elements must stay in separate rules: an unknown
 // pseudo-element invalidates the whole selector list.
@@ -12,6 +13,8 @@
 
 $thumb: 1.625rem;
 $track: 0.625rem;
+$room-x: 0.75rem;
+$room-y: 0.375rem;
 
 @mixin track {
   height: $track;
@@ -88,5 +91,42 @@ $track: 0.625rem;
 
   &:focus-visible::-moz-range-thumb {
     @include neo-focus-ring;
+  }
+}
+
+// The knob's position in the input drives the fill, through a view timeline.
+// That needs the input to be a scroll container, which clips. The padding makes
+// room for the knob's shadow and focus ring; the margin takes it back.
+@supports (timeline-scope: --neo-slider) {
+  .neo-slider--fill {
+    box-sizing: border-box;
+    width: calc(100% + 2 * #{$room-x});
+    height: calc(2.25rem + 2 * #{$room-y});
+    margin: (-$room-y) (-$room-x);
+    padding: $room-y $room-x;
+    overflow: hidden;
+    timeline-scope: --neo-slider;
+
+    &::-webkit-slider-runnable-track {
+      animation: neo-slider-fill linear both;
+      animation-timeline: --neo-slider;
+      animation-range: contain;
+    }
+
+    &::-webkit-slider-thumb {
+      view-timeline: --neo-slider inline;
+      view-timeline-inset: $room-x;
+    }
+  }
+}
+
+// The timeline starts with the knob at the far end.
+@keyframes neo-slider-fill {
+  from {
+    background-size: calc(100% - #{$thumb} / 2) 100%;
+  }
+
+  to {
+    background-size: calc(#{$thumb} / 2) 100%;
   }
 }
