@@ -19,7 +19,7 @@ Neumorphism CSS is a modern design system that brings the classic "neumorphism" 
 - **17 components**: Buttons, inputs, selects, pickers, checkboxes, radios, toggles, sliders, cards, badges, alerts, tabs, tables, tooltips, progress, sheets, and more
 - **Responsive**: Mobile-first approach
 - **Accessibility**: Proper ARIA patterns, keyboard navigation, focus rings
-- **Lightweight**: ~66KB total (uncompressed)
+- **Lightweight**: ~68KB total (uncompressed)
 
 ## Installation
 

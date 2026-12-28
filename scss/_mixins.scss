@@ -11,9 +11,24 @@
 // relief than a card. Both offset and blur stay driven by the public tokens.
 // ==========================================================================
 
-// The arrow of select and picker. A data-URI cannot read custom properties, so
-// its grey is chosen to read on light and dark clay.
-$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8699' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3C/svg%3E");
+// The arrow of select and picker, drawn without url(): some builds refuse
+// data: URLs. A grey that reads on light and dark clay.
+$chevron-color: #7a8699;
+
+// <select> and <input> have no pseudo-elements, so theirs is a background: two
+// layers, one per arm, that meet in the middle. Each is a diagonal stripe.
+$chevron-size: 0.3125rem 0.4375rem;
+$chevron-position:
+  right 1.5rem top calc(50% + 0.03125rem),
+  right 1.1875rem top calc(50% + 0.03125rem);
+
+@function _chevron-arm($angle, $color) {
+  @return linear-gradient($angle, transparent 0.2066rem, $color 0.2379rem 0.3366rem, transparent 0.3679rem);
+}
+
+@function chevron($color: $chevron-color) {
+  @return _chevron-arm(45deg, $color), _chevron-arm(-45deg, $color);
+}
 
 @function _offset($k) {
   @return calc(var(--neo-elevation) * #{$k});
@@ -93,6 +108,58 @@ $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
     0 14px 30px -8px color-mix(in oklab, #000 32%, transparent),
     0 3px 8px color-mix(in oklab, #000 10%, transparent),
     inset 1px 1px 1px var(--neo-edge);
+}
+
+// The same arrow for a pseudo-element, which can be clipped to its shape. The
+// corners cut off each end stand in for round caps.
+@mixin neo-chevron($forced: CanvasText) {
+  content: '';
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: $chevron-color;
+  clip-path: polygon(
+    25.5% 45.3%, 24% 41.7%, 25.5% 38%, 29.2% 36.5%, 32.8% 38%,
+    50% 55.1%,
+    67.2% 38%, 70.8% 36.5%, 74.5% 38%, 76% 41.7%, 74.5% 45.3%,
+    53.7% 66.2%, 50% 67.7%, 46.3% 66.2%
+  );
+  transition: rotate var(--neo-duration) var(--neo-easing);
+
+  // Any fill but a system color would turn into the color of the page.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: $forced;
+  }
+}
+
+// Forced Colors Mode removes gradients, and with them the arrow of a <select>
+// or <input>. Opt out, and use the system's colors by hand.
+@mixin neo-forced-chevron($surface, $text) {
+  @media (forced-colors: active) {
+    --neo-surface: #{$surface};
+    --neo-text: #{$text};
+    --neo-text-muted: var(--neo-text);
+    --neo-border: ButtonBorder;
+    --neo-focus: var(--neo-text);
+    --neo-danger: var(--neo-text);
+    --neo-sheen: none;
+    --neo-shadow-light: transparent;
+    --neo-shadow-dark: transparent;
+    --neo-edge: transparent;
+    forced-color-adjust: none;
+    border-color: var(--neo-border);
+    background-image: chevron(currentColor);
+
+    &::placeholder {
+      color: GrayText;
+    }
+
+    &:disabled {
+      --neo-text: GrayText;
+      --neo-border: GrayText;
+    }
+  }
 }
 
 @mixin neo-focus-ring {

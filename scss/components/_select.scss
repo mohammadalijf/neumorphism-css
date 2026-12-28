@@ -22,12 +22,14 @@
 
   border-color: transparent;
   background-image:
-    $chevron,
+    chevron(),
     var(--neo-sheen);
   background-repeat: no-repeat;
-  background-position: right 0.875rem center, 0 0;
-  background-size: 1.25rem, auto;
-  background-origin: padding-box, border-box;
+  background-position: $chevron-position, 0 0;
+  background-size: $chevron-size, $chevron-size, auto;
+  background-origin: padding-box, padding-box, border-box;
+
+  @include neo-forced-chevron(ButtonFace, ButtonText);
 
   @include neo-hover {
     @include neo-raised(0.9);
@@ -55,8 +57,10 @@
         appearance: base-select;
       }
 
-      // The real chevron replaces the painted one, so it can turn.
+      // The real chevron replaces the painted one, so it can turn. It
+      // looks after its own forced colors, so the select needn't opt out.
       & {
+        forced-color-adjust: auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -65,11 +69,7 @@
       }
 
       &::picker-icon {
-        content: $chevron;
-        flex-shrink: 0;
-        width: 1.25rem;
-        height: 1.25rem;
-        transition: rotate var(--neo-duration) var(--neo-easing);
+        @include neo-chevron(var(--neo-text)); // Set by neo-forced-chevron.
       }
 
       &:open {
